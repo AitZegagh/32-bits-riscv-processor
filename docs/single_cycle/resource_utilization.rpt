@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Wed Dec 23 13:19:03 2026
+| Command      : report_utilization -hierarchical -hierarchical_min_primitive_count 0 -file ./docs/single_cycle/resource_utilization.rpt
+| Design       : riscv_core
+| Device       : xc7a35tcpg236-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+|       Instance      |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+| riscv_core          |           (top) |        998 |        950 |      48 |    0 |  32 |      0 |      0 |          0 |
+|   (riscv_core)      |           (top) |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   u_alu             |             alu |         44 |         44 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   u_branch_unit     |     branch_unit |          4 |          4 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   u_program_counter | program_counter |        143 |        143 |       0 |    0 |  32 |      0 |      0 |          0 |
+|   u_register_file   |   register_file |        807 |        759 |      48 |    0 |   0 |      0 |      0 |          0 |
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+
