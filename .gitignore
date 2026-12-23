@@ -1,0 +1,41 @@
+# Vivado generated directories
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.tmp/
+
+# Vivado project files
+*.xpr
+
+# Vivado logs and temporary files
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+*.backup.*
+*.dmp
+*.rpt
+*.dcp
+*.bit
+*.ltx
+*.rpx
+
+# Preserve documentation reports
+!docs/**/*.rpt
+
+# Simulator generated files
+xsim.dir/
+webtalk*
+
+# Waveform configurations
+*.wcfg
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
