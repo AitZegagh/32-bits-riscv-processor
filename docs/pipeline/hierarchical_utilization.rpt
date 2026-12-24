@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Thu Dec 24 01:12:49 2026
+| Host         : LAPTOP-LECNHT8B running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_min_primitive_count 0 -file C:/Users/aitze/Documents/RISCV-P_SV/docs/pipeline/hierarchical_utilization.rpt
+| Design       : riscv_core
+| Device       : xc7a35tcpg236-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+|       Instance      |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+| riscv_core          |           (top) |       1078 |       1030 |      48 |    0 | 550 |      0 |      0 |          0 |
+|   u_alu             |             alu |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   u_branch_unit     |     branch_unit |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   u_ex_mem_reg      |      ex_mem_reg |        252 |        252 |       0 |    0 | 114 |      0 |      0 |          0 |
+|   u_id_ex_reg       |       id_ex_reg |        501 |        501 |       0 |    0 | 198 |      0 |      0 |          0 |
+|   u_if_id_reg       |       if_id_reg |        114 |        114 |       0 |    0 |  96 |      0 |      0 |          0 |
+|   u_mem_wb_reg      |      mem_wb_reg |        200 |        200 |       0 |    0 | 110 |      0 |      0 |          0 |
+|   u_program_counter | program_counter |          1 |          1 |       0 |    0 |  32 |      0 |      0 |          0 |
+|   u_register_file   |   register_file |         48 |          0 |      48 |    0 |   0 |      0 |      0 |          0 |
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

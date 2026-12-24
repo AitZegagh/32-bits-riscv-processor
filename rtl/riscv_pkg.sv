@@ -6,8 +6,9 @@
 // Project     : RV32I RISC-V Processor
 // Package     : riscv_pkg
 // Description : Shared architectural constants, data types, register
-//               definitions and enumerated control signals used throughout
-//               the processor and its verification environment.
+//               definitions, instruction opcodes, enumerated control signals
+//               and packed pipeline structures used throughout the processor
+//               and its verification environment.
 //------------------------------------------------------------------------------
 
 
@@ -77,6 +78,105 @@ package riscv_pkg;
         SYS_ECALL = 2'b01,
         SYS_EBREAK = 2'b10
     } sys_op_t;
+    
+    
+    typedef struct packed {
+        word_t pc;
+        word_t pc_plus4;
+        word_t instr;
+        logic valid;
+     }if_id_t;
+     
+     
+     typedef struct packed{
+     //Instruction information
+        word_t pc;
+        word_t pc_plus4;
+        word_t imm;
+        logic valid;
+        
+        //Register information
+        word_t rs1_data;
+        word_t rs2_data;
+        reg_addr_t rs1_addr;
+        reg_addr_t rs2_addr;
+        reg_addr_t rd_addr;     
+        
+        //Execution control
+        alu_op_t alu_op;
+        alu_src_a_t alu_src_a;
+        logic alu_src_imm;
+        branch_op_t branch_op;
+        jump_op_t jump_op;
+        
+        //Memory control
+        logic mem_read;
+        logic mem_write;
+        mem_size_t mem_size;
+        logic mem_unsigned;
+        
+        //Write-back control
+        logic reg_write;
+        wb_sel_t wb_sel;
+        
+        //Exception handling
+        logic illegal_instr;
+        sys_op_t sys_op;
+        
+        }id_ex_t;
+        
+        
+        
+        typedef struct packed{
+            word_t pc;
+            word_t pc_plus4;
+            logic valid;
+            
+            
+            word_t alu_result;
+            word_t store_data;
+            reg_addr_t rd_addr;
+            
+            
+            logic mem_read;
+            logic mem_write;
+            mem_size_t mem_size;
+            logic mem_unsigned;
+            
+            
+            logic reg_write;
+            wb_sel_t wb_sel;
+            
+            
+            logic illegal_instr;
+            logic instr_misaligned;
+            sys_op_t sys_op;
+        }ex_mem_t;
+        
+        
+        
+        typedef struct packed{
+            word_t pc;
+            word_t pc_plus4;
+            logic valid;
+            
+            
+            word_t alu_result;
+            word_t load_data;
+            reg_addr_t rd_addr;
+            
+            logic reg_write;
+            wb_sel_t wb_sel;
+            
+            
+            logic illegal_instr;
+            logic instr_misaligned;
+            logic misaligned;
+            sys_op_t sys_op;
+            
+        }mem_wb_t;
+          
+                      
     
    
     localparam logic [6:0] OPCODE_OP =7'b0110011;   //register to register operations (ex : ADD)
