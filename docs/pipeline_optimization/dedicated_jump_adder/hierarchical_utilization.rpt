@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Thu Dec 24 02:41:09 2026
+| Host         : LAPTOP-LECNHT8B running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_min_primitive_count 0 -file C:/Users/aitze/Documents/RISCV-P_SV/docs/pipeline_optimization/dedicated_jump_adder/hierarchical_utilization.rpt
+| Design       : riscv_core
+| Device       : xc7a35tcpg236-1
+| Speed File   : -1
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+|       Instance      |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+| riscv_core          |           (top) |       1075 |       1029 |      44 |    2 | 440 |      0 |      0 |          0 |
+|   u_alu             |             alu |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   u_branch_unit     |     branch_unit |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   u_ex_mem_reg      |      ex_mem_reg |        113 |        111 |       0 |    2 |  79 |      0 |      0 |          0 |
+|   u_id_ex_reg       |       id_ex_reg |        735 |        735 |       0 |    0 | 189 |      0 |      0 |          0 |
+|   u_if_id_reg       |       if_id_reg |        111 |        111 |       0 |    0 |  96 |      0 |      0 |          0 |
+|   u_mem_wb_reg      |      mem_wb_reg |         72 |         72 |       0 |    0 |  44 |      0 |      0 |          0 |
+|   u_program_counter | program_counter |          1 |          1 |       0 |    0 |  32 |      0 |      0 |          0 |
+|   u_register_file   |   register_file |         44 |          0 |      44 |    0 |   0 |      0 |      0 |          0 |
++---------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

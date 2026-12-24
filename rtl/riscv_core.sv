@@ -122,6 +122,9 @@ import riscv_pkg::*;
     // Execution (EX) - Branch unit
     logic        branch_taken;
     word_t       branch_target;
+    // Dedicated branch and jump target calculation
+    word_t target_base;
+    word_t target_sum;
     logic        redirect;
 
     // Memory Access (MEM) - Load store unit and data memory
@@ -395,15 +398,17 @@ import riscv_pkg::*;
         .branch_taken_o (branch_taken)
     );
 
-    // Branch target calculation
-    always_comb begin
-        case (id_ex_q.jump_op)
-            JMP_JAL  : branch_target = id_ex_q.pc + id_ex_q.imm;
-            JMP_JALR : branch_target = {alu_result[31:1], 1'b0};
-            JMP_NONE : branch_target = id_ex_q.pc + id_ex_q.imm;
-            default  : branch_target = '0;
-        endcase
-    end
+
+    // Dedicated branch and jump target calculation
+
+    // Select the base address for PC-relative or register-relative jumps
+    assign target_base = (id_ex_q.jump_op == JMP_JALR) ? forwarded_rs1 : id_ex_q.pc;
+
+    // Calculate the target address independently of the ALU
+    assign target_sum = target_base + id_ex_q.imm;
+
+    // Clear bit zero for JALR according to the RISC-V specification
+    assign branch_target = (id_ex_q.jump_op == JMP_JALR) ? {target_sum[31:1], 1'b0} : target_sum;
 
     assign redirect = (id_ex_q.valid &&
                       ((id_ex_q.jump_op == JMP_JAL)  ||
