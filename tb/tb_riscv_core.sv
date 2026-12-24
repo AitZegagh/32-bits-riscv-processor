@@ -5,8 +5,9 @@
 // Author      : Riadh Ait Zegagh
 // Project     : RV32I RISC-V Processor
 // Module      : tb_riscv_core
-// Description : Self-checking integration testbench for the single-cycle
-//               RISC-V processor and its instruction and data memories.
+// Description : Self-checking integration testbench for the five-stage
+//               pipelined RISC-V processor and its instruction and data
+//               memories. Halt checks read the instruction in WB.
 //------------------------------------------------------------------------------
 
 
@@ -34,13 +35,69 @@ import tb_pkg::*;
     );
     
     
+    //================ PIPELINE MONITOR ================
+
+    // Instruction in WB : the only one allowed to stop the processor
+    word_t   wb_pc;
+    word_t   wb_instr;
+    logic    wb_valid;
+    sys_op_t wb_sys_op;
+    logic    wb_misaligned;
+    logic    wb_instr_misaligned;
+
+    assign wb_pc               = UUT.u_riscv_core.mem_wb_q.pc;
+    assign wb_instr            = UUT.u_instruction_memory.memory[wb_pc[9:2]];
+    assign wb_valid            = UUT.u_riscv_core.mem_wb_q.valid;
+    assign wb_sys_op           = UUT.u_riscv_core.mem_wb_q.sys_op;
+    assign wb_misaligned       = UUT.u_riscv_core.mem_wb_q.misaligned;
+    assign wb_instr_misaligned = UUT.u_riscv_core.mem_wb_q.instr_misaligned;
+
+    // Hazards and forwarding
+    logic       halt, load_use_hazard, redirect;
+    logic       stall_pc, flush_if_id, flush_id_ex;
+    logic [1:0] forward_a, forward_b;
+
+    assign halt            = UUT.u_riscv_core.halt;
+    assign load_use_hazard = UUT.u_riscv_core.load_use_hazard;
+    assign redirect        = UUT.u_riscv_core.redirect;
+    assign stall_pc        = UUT.u_riscv_core.stall_pc;
+    assign flush_if_id     = UUT.u_riscv_core.flush_if_id;
+    assign flush_id_ex     = UUT.u_riscv_core.flush_id_ex;
+    assign forward_a       = UUT.u_riscv_core.id_ex_q.forward_a;
+    assign forward_b       = UUT.u_riscv_core.id_ex_q.forward_b;
+
+
+    //================ COUNTERS ================
+
+    int    tests = 0, failed = 0, errors = 0, errors_before = 0;
+    string test_name = "";
+
+    // cycles and retired start at 1 to include the EBREAK itself
+    int cycles, retired, stalls, redirects;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            cycles    <= 1;
+            retired   <= 1;
+            stalls    <= 0;
+            redirects <= 0;
+        end
+        else if (!halt) begin
+            cycles <= cycles + 1;
+            if (wb_valid)        retired   <= retired + 1;
+            if (load_use_hazard) stalls    <= stalls + 1;
+            if (redirect)        redirects <= redirects + 1;
+        end
+    end
+
+
     task automatic check_register(
         input reg_addr_t addr,
         input word_t expected
     );
     
     assert(UUT.u_riscv_core.u_register_file.registers[addr]==expected)
-        else $error("Register address : %h || expected value : %h || received : %h ",addr,expected,UUT.u_riscv_core.u_register_file.registers[addr]);
+        else begin errors++; $error("Register address : %h || expected value : %h || received : %h ",addr,expected,UUT.u_riscv_core.u_register_file.registers[addr]); end
         
     endtask
     
@@ -64,28 +121,24 @@ import tb_pkg::*;
         @(negedge clk);
    
         assert(pc==32'd0)
-            else $error("Reset failed || expected PC : 0 || received : %h",pc);
+            else begin errors++; $error("Reset failed || expected PC : 0 || received : %h",pc); end
     endtask
     
     
     task automatic run_program(
         input int max_cycles
         );
-        int cycle=0;
         rst=0;
         #1;
-        
-        while((cycle < max_cycles) && !UUT.u_riscv_core.halt) begin
+
+        while((cycles < max_cycles) && !halt) begin
              @(posedge clk);
              #1;
-             cycle=cycle+1;
         end
-        
-        assert(UUT.u_riscv_core.halt)
-            else $fatal(1,"Timeout after %0d cycles || PC : %h || instruction : %h",cycle,pc,instr);
-    
-       
-    
+
+        assert(halt)
+            else begin errors++; $error("Timeout after %0d cycles || PC : %h",cycles,pc); end
+
     endtask
     
         task automatic check_execution(
@@ -93,19 +146,19 @@ import tb_pkg::*;
     );
 
         assert(!illegal_instr)
-            else $error("Illegal instruction detected at PC : %h || instruction : %h",pc,instr);
+            else begin errors++; $error("Illegal instruction detected at PC : %h || instruction : %h",wb_pc,wb_instr); end
 
         assert(!misaligned)
-            else $error("Misaligned access detected at PC : %h || instruction : %h",pc,instr);
+            else begin errors++; $error("Misaligned access detected at PC : %h || instruction : %h",wb_pc,wb_instr); end
 
-        assert(pc==expected_pc)
-            else $error("Incorrect halt address || expected : %h || received : %h",expected_pc,pc);
+        assert(wb_pc==expected_pc)
+            else begin errors++; $error("Incorrect halt address || expected : %h || received : %h",expected_pc,wb_pc); end
 
-        assert(instr==32'h00100073)
-            else $error("Expected EBREAK || received : %h",instr);
+        assert(wb_instr==32'h00100073)
+            else begin errors++; $error("Expected EBREAK || received : %h",wb_instr); end
 
-        assert(UUT.u_riscv_core.sys_op==SYS_EBREAK)
-            else $error("Incorrect system operation");
+        assert(wb_sys_op==SYS_EBREAK)
+            else begin errors++; $error("Incorrect system operation"); end
 
     endtask
 
@@ -116,7 +169,7 @@ import tb_pkg::*;
     );
 
         assert(UUT.u_data_memory.memory[address[9:2]]==expected)
-            else $error("Memory address : %h || expected : %h || received : %h", address,expected,UUT.u_data_memory.memory[address[9:2]]);
+            else begin errors++; $error("Memory address : %h || expected : %h || received : %h", address,expected,UUT.u_data_memory.memory[address[9:2]]); end
 
     endtask
     
@@ -126,36 +179,113 @@ import tb_pkg::*;
     );
 
         assert(!illegal_instr)
-            else $error("Illegal instruction detected at PC : %h || instruction : %h",pc,instr);
+            else begin errors++; $error("Illegal instruction detected at PC : %h || instruction : %h",wb_pc,wb_instr); end
 
         assert(!misaligned)
-            else $error("Misaligned access detected at PC : %h || instruction : %h",pc,instr);
+            else begin errors++; $error("Misaligned access detected at PC : %h || instruction : %h",wb_pc,wb_instr); end
 
-        assert(pc==expected_pc)
-            else $error("Incorrect halt address || expected : %h || received : %h",expected_pc,pc);
+        assert(wb_pc==expected_pc)
+            else begin errors++; $error("Incorrect halt address || expected : %h || received : %h",expected_pc,wb_pc); end
 
-        assert(instr==32'h00100073)
-            else $error("Expected EBREAK || received : %h",instr);
+        assert(wb_instr==32'h00100073)
+            else begin errors++; $error("Expected EBREAK || received : %h",wb_instr); end
 
-        assert(UUT.u_riscv_core.sys_op==SYS_EBREAK)
-            else $error("EBREAK incorrectly decoded");
+        assert(wb_sys_op==SYS_EBREAK)
+            else begin errors++; $error("EBREAK incorrectly decoded"); end
 
         assert(UUT.u_riscv_core.halt)
-            else $error("CPU failed to halt");
+            else begin errors++; $error("CPU failed to halt"); end
 
         assert(!UUT.u_riscv_core.reg_write_en && !UUT.u_riscv_core.mem_write_en)
-            else $error("Unexpected write during halt");
+            else begin errors++; $error("Unexpected write during halt"); end
 
     endtask
     
+
     
-    
-    
-        
-   
-   
-    
-    
+    //fill registers and data memory with 0x5A5, so that no test
+    //can pass thanks to a value left by the previous one
+    task automatic poison_state;
+
+        for(int i=0;i<256;i++) load_instruction(i,32'h00100073);
+
+        //ADDI x1,x0,1020 and ADDI x2,x0,0x5A5
+        load_instruction(0,make_i_type_instr(12'd1020,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
+        load_instruction(1,make_i_type_instr(12'h5A5,5'd0,3'b000,5'd2,OPCODE_OP_IMM));
+
+        //loop : SW x2,0(x1) ; ADDI x1,x1,-4 ; BGE x1,x0,-8
+        load_instruction(2,make_s_type_instr(12'd0,5'd2,5'd1,3'b010));
+        load_instruction(3,make_i_type_instr(-12'd4,5'd1,3'b000,5'd1,OPCODE_OP_IMM));
+        load_instruction(4,make_b_type_instr(-13'd8,5'd0,5'd1,3'b101));
+
+        //ADDI xi,x0,0x5A5
+        for(int i=1;i<32;i++)
+            load_instruction(4+i,make_i_type_instr(12'h5A5,5'd0,3'b000,reg_addr_t'(i),OPCODE_OP_IMM));
+
+        reset_cpu();
+        run_program(2000);
+
+        for(int i=0;i<256;i++) load_instruction(i,32'h00100073);
+
+    endtask
+
+
+    task automatic end_test;
+
+    if(tests > 0) begin
+
+        $display("=========================================");
+        $display("Test         : %s", test_name);
+        $display("Cycles       : %0d", cycles);
+        $display("Instructions : %0d", retired);
+        $display("CPI          : %0.4f", real'(cycles)/retired);
+        $display("IPC          : %0.4f", real'(retired)/cycles);
+        $display("Stalls       : %0d", stalls);
+        $display("Redirects    : %0d", redirects);
+
+        if(errors == errors_before)
+            $display("Result       : PASS");
+        else begin
+            failed++;
+            $display("Result       : FAIL (%0d errors)",
+                     errors-errors_before);
+        end
+
+        $display("=========================================");
+
+    end
+
+endtask
+
+
+    task automatic start_test(input string name);
+
+        end_test();
+        poison_state();
+        tests++;
+        test_name=name;
+        errors_before=errors;
+        reset_cpu();
+
+    endtask
+
+
+    task automatic summary;
+
+        end_test();
+        $display("=========================================");
+        $display("       RV32I VERIFICATION SUMMARY");
+        $display("=========================================");
+        $display("Total tests      : %0d",tests);
+        $display("Passed tests     : %0d",tests-failed);
+        $display("Failed tests     : %0d",failed);
+        $display("Assertion errors : %0d",errors);
+        $display("FINAL RESULT     : %s",(errors==0) ? "PASS" : "FAIL");
+        $display("=========================================");
+
+    endtask
+
+
     always #5 clk=~clk;
     
     
@@ -173,10 +303,8 @@ import tb_pkg::*;
 
 
     //================ TEST 1 : ARITHMETIC OPERATIONS ================
-
-        $display("TEST 1 : ARITHMETIC OPERATIONS");
     
-        reset_cpu();
+        start_test("1 arithmetic");
     
         //ADDI x1,x0,5
         load_instruction(0,make_i_type_instr(12'd5,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -227,10 +355,8 @@ import tb_pkg::*;
         check_ebreak(32'h00000024);
         
             //================ TEST 2 : LOGICAL OPERATIONS ================
-
-        $display("TEST 2 : LOGICAL OPERATIONS");
     
-        reset_cpu();
+        start_test("2 logical");
     
         //ADDI x1,x0,12
         load_instruction(0,make_i_type_instr(12'd12,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -283,9 +409,7 @@ import tb_pkg::*;
         
             //================ TEST 3 : SHIFTS AND COMPARISONS ================
 
-    $display("TEST 3 : SHIFTS AND COMPARISONS");
-
-        reset_cpu();
+        start_test("3 shifts and comparisons");
     
         //ADDI x1,x0,16
         load_instruction(0,make_i_type_instr(12'd16,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -378,10 +502,8 @@ import tb_pkg::*;
         
         
             //================ TEST 4 : MEMORY OPERATIONS ================
-
-        $display("TEST 4 : MEMORY OPERATIONS");
     
-        reset_cpu();
+        start_test("4 memory");
     
         //ADDI x1,x0,64 - base memory address
         load_instruction(0,make_i_type_instr(12'd64,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -501,10 +623,8 @@ import tb_pkg::*;
         
         
             //================ TEST 5 : CONDITIONAL BRANCHES ================
-
-        $display("TEST 5 : CONDITIONAL BRANCHES");
     
-        reset_cpu();
+        start_test("5 branches");
     
         //ADDI x1,x0,5
         load_instruction(0,make_i_type_instr(12'd5,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -662,10 +782,8 @@ import tb_pkg::*;
         
         
             //================ TEST 6 : JUMPS AND UPPER IMMEDIATES ================
-
-        $display("TEST 6 : JUMPS AND UPPER IMMEDIATES");
     
-        reset_cpu();
+        start_test("6 jumps, LUI, AUIPC");
     
     
         //LUI x1,0x12345
@@ -738,12 +856,10 @@ import tb_pkg::*;
         
             //================ TEST 7 : SYSTEM AND EXCEPTIONS ================
 
-    $display("TEST 7 : SYSTEM AND EXCEPTIONS");
-
 
     //================ TEST 7.1 : FENCE AND EBREAK ================
 
-    reset_cpu();
+    start_test("7.1 FENCE and EBREAK");
 
     //ADDI x1,x0,5
     load_instruction(0,make_i_type_instr(12'd5,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -769,7 +885,7 @@ import tb_pkg::*;
 
     //================ TEST 7.2 : ECALL ================
 
-    reset_cpu();
+    start_test("7.2 ECALL");
 
     //ECALL
     load_instruction(0,32'h00000073);
@@ -777,28 +893,28 @@ import tb_pkg::*;
     run_program(100);
 
     assert(UUT.u_riscv_core.halt)
-        else $error("ECALL failed to halt CPU");
+        else begin errors++; $error("ECALL failed to halt CPU"); end
 
-    assert(UUT.u_riscv_core.sys_op==SYS_ECALL)
-        else $error("ECALL incorrectly decoded");
+    assert(wb_sys_op==SYS_ECALL)
+        else begin errors++; $error("ECALL incorrectly decoded"); end
 
-    assert(pc==32'd0)
-        else $error("Incorrect ECALL address || received : %h",pc);
+    assert(wb_pc==32'd0)
+        else begin errors++; $error("Incorrect ECALL address || received : %h",wb_pc); end
 
     assert(!illegal_instr)
-        else $error("ECALL detected as illegal instruction");
+        else begin errors++; $error("ECALL detected as illegal instruction"); end
 
     assert(!misaligned)
-        else $error("Unexpected misalignment during ECALL");
+        else begin errors++; $error("Unexpected misalignment during ECALL"); end
 
     assert(!UUT.u_riscv_core.reg_write_en && !UUT.u_riscv_core.mem_write_en)
-        else $error("Unexpected write during ECALL");
+        else begin errors++; $error("Unexpected write during ECALL"); end
 
 
 
     //================ TEST 7.3 : ILLEGAL INSTRUCTION ================
 
-    reset_cpu();
+    start_test("7.3 illegal instruction");
 
     //ADDI x1,x0,5
     load_instruction(0,make_i_type_instr(12'd5,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -813,22 +929,22 @@ import tb_pkg::*;
     run_program(100);
 
     assert(illegal_instr)
-        else $error("Illegal instruction not detected");
+        else begin errors++; $error("Illegal instruction not detected"); end
 
     assert(UUT.u_riscv_core.halt)
-        else $error("CPU failed to halt after illegal instruction");
+        else begin errors++; $error("CPU failed to halt after illegal instruction"); end
 
-    assert(pc==32'h00000004)
-        else $error("Incorrect illegal instruction address || received : %h",pc);
+    assert(wb_pc==32'h00000004)
+        else begin errors++; $error("Incorrect illegal instruction address || received : %h",wb_pc); end
 
-    assert(instr==32'hFFFFFFFF)
-        else $error("Incorrect illegal instruction || received : %h",instr);
+    assert(wb_instr==32'hFFFFFFFF)
+        else begin errors++; $error("Incorrect illegal instruction || received : %h",wb_instr); end
 
     assert(!misaligned)
-        else $error("Unexpected misalignment");
+        else begin errors++; $error("Unexpected misalignment"); end
 
     assert(!UUT.u_riscv_core.reg_write_en && !UUT.u_riscv_core.mem_write_en)
-        else $error("Unexpected write during illegal instruction");
+        else begin errors++; $error("Unexpected write during illegal instruction"); end
 
     check_register(5'd1,32'd5);
 
@@ -836,7 +952,7 @@ import tb_pkg::*;
 
     //================ TEST 7.4 : MISALIGNED LOAD ================
 
-    reset_cpu();
+    start_test("7.4 misaligned load");
 
     //ADDI x1,x0,25
     load_instruction(0,make_i_type_instr(12'd25,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -848,22 +964,22 @@ import tb_pkg::*;
     run_program(100);
 
     assert(misaligned)
-        else $error("Misaligned load not detected");
+        else begin errors++; $error("Misaligned load not detected"); end
 
-    assert(UUT.u_riscv_core.misaligned)
-        else $error("LSU failed to detect misaligned load");
+    assert(wb_misaligned)
+        else begin errors++; $error("LSU failed to detect misaligned load"); end
 
     assert(!illegal_instr)
-        else $error("LW incorrectly detected as illegal");
+        else begin errors++; $error("LW incorrectly detected as illegal"); end
 
-    assert(pc==32'h00000004)
-        else $error("Incorrect misaligned load address || received : %h",pc);
+    assert(wb_pc==32'h00000004)
+        else begin errors++; $error("Incorrect misaligned load address || received : %h",wb_pc); end
 
     assert(!UUT.u_riscv_core.reg_write_en)
-        else $error("Register write enabled during misaligned load");
+        else begin errors++; $error("Register write enabled during misaligned load"); end
 
     assert(!UUT.u_riscv_core.mem_write_en)
-        else $error("Unexpected memory write");
+        else begin errors++; $error("Unexpected memory write"); end
 
     //verify register remains unchanged after a clock edge
     @(posedge clk);
@@ -871,14 +987,14 @@ import tb_pkg::*;
 
     check_register(5'd1,32'd25);
 
-    assert(pc==32'h00000004)
-        else $error("PC changed during halt");
+    assert(wb_pc==32'h00000004)
+        else begin errors++; $error("PC changed during halt"); end
 
 
 
     //================ TEST 7.5 : MISALIGNED STORE ================
 
-    reset_cpu();
+    start_test("7.5 misaligned store");
 
     //ADDI x1,x0,25
     load_instruction(0,make_i_type_instr(12'd25,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -896,25 +1012,25 @@ import tb_pkg::*;
     run_program(100);
 
     assert(misaligned)
-        else $error("Misaligned store not detected");
+        else begin errors++; $error("Misaligned store not detected"); end
 
-    assert(UUT.u_riscv_core.misaligned)
-        else $error("LSU failed to detect misaligned store");
+    assert(wb_misaligned)
+        else begin errors++; $error("LSU failed to detect misaligned store"); end
 
     assert(!illegal_instr)
-        else $error("SW incorrectly detected as illegal");
+        else begin errors++; $error("SW incorrectly detected as illegal"); end
 
-    assert(pc==32'h0000000C)
-        else $error("Incorrect misaligned store address || received : %h",pc);
+    assert(wb_pc==32'h0000000C)
+        else begin errors++; $error("Incorrect misaligned store address || received : %h",wb_pc); end
 
     assert(!UUT.u_riscv_core.mem_write_en)
-        else $error("Memory write enabled during misaligned store");
+        else begin errors++; $error("Memory write enabled during misaligned store"); end
 
     assert(!UUT.u_riscv_core.reg_write_en)
-        else $error("Unexpected register write");
+        else begin errors++; $error("Unexpected register write"); end
 
     assert(UUT.byte_enable==4'b0000)
-        else $error("Byte enable active during misaligned store");
+        else begin errors++; $error("Byte enable active during misaligned store"); end
 
     //verify memory remains unchanged after a clock edge
     @(posedge clk);
@@ -926,7 +1042,7 @@ import tb_pkg::*;
 
     //================ TEST 7.6 : MISALIGNED JAL ================
 
-    reset_cpu();
+    start_test("7.6 misaligned JAL");
 
     //ADDI x1,x0,50
     load_instruction(0,make_i_type_instr(12'd50,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -938,19 +1054,19 @@ import tb_pkg::*;
     run_program(100);
 
     assert(misaligned)
-        else $error("Misaligned JAL not detected");
+        else begin errors++; $error("Misaligned JAL not detected"); end
 
-    assert(UUT.u_riscv_core.instr_misaligned)
-        else $error("Instruction misalignment not detected");
+    assert(wb_instr_misaligned)
+        else begin errors++; $error("Instruction misalignment not detected"); end
 
     assert(!illegal_instr)
-        else $error("JAL incorrectly detected as illegal");
+        else begin errors++; $error("JAL incorrectly detected as illegal"); end
 
-    assert(pc==32'h00000004)
-        else $error("Incorrect JAL exception address || received : %h",pc);
+    assert(wb_pc==32'h00000004)
+        else begin errors++; $error("Incorrect JAL exception address || received : %h",wb_pc); end
 
     assert(!UUT.u_riscv_core.reg_write_en && !UUT.u_riscv_core.mem_write_en)
-        else $error("Unexpected write during misaligned JAL");
+        else begin errors++; $error("Unexpected write during misaligned JAL"); end
 
     @(posedge clk);
     #1;
@@ -962,7 +1078,7 @@ import tb_pkg::*;
 
     //================ TEST 7.7 : MISALIGNED JALR ================
 
-    reset_cpu();
+    start_test("7.7 misaligned JALR");
 
     //ADDI x1,x0,6
     load_instruction(0,make_i_type_instr(12'd6,5'd0,3'b000,5'd1,OPCODE_OP_IMM));
@@ -977,19 +1093,19 @@ import tb_pkg::*;
     run_program(100);
 
     assert(misaligned)
-        else $error("Misaligned JALR not detected");
+        else begin errors++; $error("Misaligned JALR not detected"); end
 
-    assert(UUT.u_riscv_core.instr_misaligned)
-        else $error("Instruction misalignment not detected");
+    assert(wb_instr_misaligned)
+        else begin errors++; $error("Instruction misalignment not detected"); end
 
     assert(!illegal_instr)
-        else $error("JALR incorrectly detected as illegal");
+        else begin errors++; $error("JALR incorrectly detected as illegal"); end
 
-    assert(pc==32'h00000008)
-        else $error("Incorrect JALR exception address || received : %h",pc);
+    assert(wb_pc==32'h00000008)
+        else begin errors++; $error("Incorrect JALR exception address || received : %h",wb_pc); end
 
     assert(!UUT.u_riscv_core.reg_write_en && !UUT.u_riscv_core.mem_write_en)
-        else $error("Unexpected write during misaligned JALR");
+        else begin errors++; $error("Unexpected write during misaligned JALR"); end
 
     @(posedge clk);
     #1;
@@ -1000,7 +1116,7 @@ import tb_pkg::*;
 
     //================ TEST 7.8 : MISALIGNED TAKEN BRANCH ================
 
-    reset_cpu();
+    start_test("7.8 misaligned taken branch");
 
     //BEQ x0,x0,2 - taken, target address = 2
     load_instruction(0,make_b_type_instr(13'd2,5'd0,5'd0,3'b000));
@@ -1009,25 +1125,25 @@ import tb_pkg::*;
     run_program(100);
 
     assert(misaligned)
-        else $error("Misaligned branch not detected");
+        else begin errors++; $error("Misaligned branch not detected"); end
 
-    assert(UUT.u_riscv_core.instr_misaligned)
-        else $error("Instruction misalignment not detected");
+    assert(wb_instr_misaligned)
+        else begin errors++; $error("Instruction misalignment not detected"); end
 
-    assert(pc==32'd0)
-        else $error("Incorrect branch exception address || received : %h",pc);
+    assert(wb_pc==32'd0)
+        else begin errors++; $error("Incorrect branch exception address || received : %h",wb_pc); end
 
     assert(!illegal_instr)
-        else $error("BEQ incorrectly detected as illegal");
+        else begin errors++; $error("BEQ incorrectly detected as illegal"); end
 
     assert(!UUT.u_riscv_core.reg_write_en && !UUT.u_riscv_core.mem_write_en)
-        else $error("Unexpected write during misaligned branch");
+        else begin errors++; $error("Unexpected write during misaligned branch"); end
 
 
 
     //================ TEST 7.9 : MISALIGNED NOT TAKEN BRANCH ================
 
-    reset_cpu();
+    start_test("7.9 misaligned branch not taken");
 
     //BNE x0,x0,2 - not taken, should continue normally
     load_instruction(0,make_b_type_instr(13'd2,5'd0,5'd0,3'b001));
@@ -1049,9 +1165,7 @@ import tb_pkg::*;
 
     //================ END OF TESTS ================
 
-    $display("========================================");
-    $display("ALL CPU INTEGRATION TESTS COMPLETED");
-    $display("========================================");
+    summary();
 
     $finish;
 

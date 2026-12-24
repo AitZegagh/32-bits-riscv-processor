@@ -1,0 +1,159 @@
+=========================================
+Test         : 1 arithmetic
+Cycles       : 14
+Instructions : 10
+CPI          : 1.4000
+IPC          : 0.7143
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 2 logical
+Cycles       : 14
+Instructions : 10
+CPI          : 1.4000
+IPC          : 0.7143
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 3 shifts and comparisons
+Cycles       : 21
+Instructions : 17
+CPI          : 1.2353
+IPC          : 0.8095
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 4 memory
+Cycles       : 25
+Instructions : 21
+CPI          : 1.1905
+IPC          : 0.8400
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 5 branches
+Cycles       : 55
+Instructions : 35
+CPI          : 1.5714
+IPC          : 0.6364
+Stalls       : 0
+Redirects    : 8
+Result       : PASS
+=========================================
+=========================================
+Test         : 6 jumps, LUI, AUIPC
+Cycles       : 18
+Instructions : 10
+CPI          : 1.8000
+IPC          : 0.5556
+Stalls       : 0
+Redirects    : 2
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.1 FENCE and EBREAK
+Cycles       : 8
+Instructions : 4
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.2 ECALL
+Cycles       : 5
+Instructions : 1
+CPI          : 5.0000
+IPC          : 0.2000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.3 illegal instruction
+Cycles       : 6
+Instructions : 2
+CPI          : 3.0000
+IPC          : 0.3333
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.4 misaligned load
+Cycles       : 6
+Instructions : 2
+CPI          : 3.0000
+IPC          : 0.3333
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.5 misaligned store
+Cycles       : 8
+Instructions : 4
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.6 misaligned JAL
+Cycles       : 6
+Instructions : 2
+CPI          : 3.0000
+IPC          : 0.3333
+Stalls       : 0
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.7 misaligned JALR
+Cycles       : 7
+Instructions : 3
+CPI          : 2.3333
+IPC          : 0.4286
+Stalls       : 0
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.8 misaligned taken branch
+Cycles       : 5
+Instructions : 1
+CPI          : 5.0000
+IPC          : 0.2000
+Stalls       : 0
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 7.9 misaligned branch not taken
+Cycles       : 7
+Instructions : 3
+CPI          : 2.3333
+IPC          : 0.4286
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+       RV32I VERIFICATION SUMMARY
+=========================================
+Total tests      : 15
+Passed tests     : 15
+Failed tests     : 0
+Assertion errors : 0
+FINAL RESULT     : PASS
+=========================================

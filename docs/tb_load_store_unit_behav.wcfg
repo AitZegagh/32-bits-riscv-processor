@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_load_store_unit_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="riscv_pkg" />
+            <top_module name="tb_load_store_unit" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="85,224 ps"></ZoomStartTime>
+      <ZoomEndTime time="90,625 ps"></ZoomEndTime>
+      <Cursor1Time time="2,560 ps"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="323"></NameColumnWidth>
+      <ValueColumnWidth column_width="142"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="11" />
+   <wvobject fp_name="/tb_load_store_unit/addr" type="array">
+      <obj_property name="ElementShortName">addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/store_data" type="array">
+      <obj_property name="ElementShortName">store_data[31:0]</obj_property>
+      <obj_property name="ObjectShortName">store_data[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/mem_rdata" type="array">
+      <obj_property name="ElementShortName">mem_rdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_rdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/mem_read" type="logic">
+      <obj_property name="ElementShortName">mem_read</obj_property>
+      <obj_property name="ObjectShortName">mem_read</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/mem_write" type="logic">
+      <obj_property name="ElementShortName">mem_write</obj_property>
+      <obj_property name="ObjectShortName">mem_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/mem_size" type="array">
+      <obj_property name="ElementShortName">mem_size[1:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_size[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/mem_unsigned" type="logic">
+      <obj_property name="ElementShortName">mem_unsigned</obj_property>
+      <obj_property name="ObjectShortName">mem_unsigned</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/load_data" type="array">
+      <obj_property name="ElementShortName">load_data[31:0]</obj_property>
+      <obj_property name="ObjectShortName">load_data[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/mem_wdata" type="array">
+      <obj_property name="ElementShortName">mem_wdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_wdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/byte_enable" type="array">
+      <obj_property name="ElementShortName">byte_enable[3:0]</obj_property>
+      <obj_property name="ObjectShortName">byte_enable[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_load_store_unit/misaligned" type="logic">
+      <obj_property name="ElementShortName">misaligned</obj_property>
+      <obj_property name="ObjectShortName">misaligned</obj_property>
+   </wvobject>
+</wave_config>

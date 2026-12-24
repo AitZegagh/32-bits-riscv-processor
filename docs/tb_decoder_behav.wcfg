@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_decoder_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="riscv_pkg" />
+            <top_module name="tb_decoder" />
+            <top_module name="tb_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="182,570 ps"></ZoomStartTime>
+      <ZoomEndTime time="182,581 ps"></ZoomEndTime>
+      <Cursor1Time time="240,000 ps"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="323"></NameColumnWidth>
+      <ValueColumnWidth column_width="142"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="17" />
+   <wvobject fp_name="/tb_decoder/instr" type="array">
+      <obj_property name="ElementShortName">instr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">instr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/rs1_addr" type="array">
+      <obj_property name="ElementShortName">rs1_addr[4:0]</obj_property>
+      <obj_property name="ObjectShortName">rs1_addr[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/rs2_addr" type="array">
+      <obj_property name="ElementShortName">rs2_addr[4:0]</obj_property>
+      <obj_property name="ObjectShortName">rs2_addr[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/rd_addr" type="array">
+      <obj_property name="ElementShortName">rd_addr[4:0]</obj_property>
+      <obj_property name="ObjectShortName">rd_addr[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/alu_op" type="array">
+      <obj_property name="ElementShortName">alu_op[3:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_op[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/mem_size" type="array">
+      <obj_property name="ElementShortName">mem_size[1:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_size[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/wb_sel" type="array">
+      <obj_property name="ElementShortName">wb_sel[1:0]</obj_property>
+      <obj_property name="ObjectShortName">wb_sel[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/branch_op" type="array">
+      <obj_property name="ElementShortName">branch_op[2:0]</obj_property>
+      <obj_property name="ObjectShortName">branch_op[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/jump_op" type="array">
+      <obj_property name="ElementShortName">jump_op[1:0]</obj_property>
+      <obj_property name="ObjectShortName">jump_op[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/alu_src_a" type="array">
+      <obj_property name="ElementShortName">alu_src_a[1:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_src_a[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/sys_op" type="array">
+      <obj_property name="ElementShortName">sys_op[1:0]</obj_property>
+      <obj_property name="ObjectShortName">sys_op[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/reg_write" type="logic">
+      <obj_property name="ElementShortName">reg_write</obj_property>
+      <obj_property name="ObjectShortName">reg_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/illegal_instr" type="logic">
+      <obj_property name="ElementShortName">illegal_instr</obj_property>
+      <obj_property name="ObjectShortName">illegal_instr</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/alu_src_imm" type="logic">
+      <obj_property name="ElementShortName">alu_src_imm</obj_property>
+      <obj_property name="ObjectShortName">alu_src_imm</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/mem_read" type="logic">
+      <obj_property name="ElementShortName">mem_read</obj_property>
+      <obj_property name="ObjectShortName">mem_read</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/mem_write" type="logic">
+      <obj_property name="ElementShortName">mem_write</obj_property>
+      <obj_property name="ObjectShortName">mem_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_decoder/mem_unsigned" type="logic">
+      <obj_property name="ElementShortName">mem_unsigned</obj_property>
+      <obj_property name="ObjectShortName">mem_unsigned</obj_property>
+   </wvobject>
+</wave_config>
