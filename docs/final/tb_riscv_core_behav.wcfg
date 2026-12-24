@@ -13,15 +13,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="199,785,991 ps"></ZoomStartTime>
-      <ZoomEndTime time="199,786,002 ps"></ZoomEndTime>
-      <Cursor1Time time="199,785,994 ps"></Cursor1Time>
+      <ZoomStartTime time="410,020 ps"></ZoomStartTime>
+      <ZoomEndTime time="410,031 ps"></ZoomEndTime>
+      <Cursor1Time time="999,994 ps"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="323"></NameColumnWidth>
       <ValueColumnWidth column_width="142"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="28" />
+   <WVObjectSize size="48" />
    <wvobject fp_name="/tb_riscv_core/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
@@ -102,6 +102,22 @@
       <obj_property name="ElementShortName">forward_b[1:0]</obj_property>
       <obj_property name="ObjectShortName">forward_b[1:0]</obj_property>
    </wvobject>
+   <wvobject fp_name="/tb_riscv_core/if_id" type="array">
+      <obj_property name="ElementShortName">if_id</obj_property>
+      <obj_property name="ObjectShortName">if_id</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/id_ex" type="array">
+      <obj_property name="ElementShortName">id_ex</obj_property>
+      <obj_property name="ObjectShortName">id_ex</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/ex_mem" type="array">
+      <obj_property name="ElementShortName">ex_mem</obj_property>
+      <obj_property name="ObjectShortName">ex_mem</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/mem_wb" type="array">
+      <obj_property name="ElementShortName">mem_wb</obj_property>
+      <obj_property name="ObjectShortName">mem_wb</obj_property>
+   </wvobject>
    <wvobject fp_name="/tb_riscv_core/tests" type="array">
       <obj_property name="ElementShortName">tests[31:0]</obj_property>
       <obj_property name="ObjectShortName">tests[31:0]</obj_property>
@@ -133,5 +149,69 @@
    <wvobject fp_name="/tb_riscv_core/redirects" type="array">
       <obj_property name="ElementShortName">redirects[31:0]</obj_property>
       <obj_property name="ObjectShortName">redirects[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/fwd_a_log" type="array">
+      <obj_property name="ElementShortName">fwd_a_log[0:255][1:0]</obj_property>
+      <obj_property name="ObjectShortName">fwd_a_log[0:255][1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/fwd_b_log" type="array">
+      <obj_property name="ElementShortName">fwd_b_log[0:255][1:0]</obj_property>
+      <obj_property name="ObjectShortName">fwd_b_log[0:255][1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/ex_index" type="array">
+      <obj_property name="ElementShortName">ex_index[7:0]</obj_property>
+      <obj_property name="ObjectShortName">ex_index[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/ex_instr" type="array">
+      <obj_property name="ElementShortName">ex_instr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ex_instr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/ex_rs1" type="array">
+      <obj_property name="ElementShortName">ex_rs1[4:0]</obj_property>
+      <obj_property name="ObjectShortName">ex_rs1[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/ex_rs2" type="array">
+      <obj_property name="ElementShortName">ex_rs2[4:0]</obj_property>
+      <obj_property name="ObjectShortName">ex_rs2[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/mem_hit_a" type="logic">
+      <obj_property name="ElementShortName">mem_hit_a</obj_property>
+      <obj_property name="ObjectShortName">mem_hit_a</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/mem_hit_b" type="logic">
+      <obj_property name="ElementShortName">mem_hit_b</obj_property>
+      <obj_property name="ObjectShortName">mem_hit_b</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/wb_hit_a" type="logic">
+      <obj_property name="ElementShortName">wb_hit_a</obj_property>
+      <obj_property name="ObjectShortName">wb_hit_a</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/wb_hit_b" type="logic">
+      <obj_property name="ElementShortName">wb_hit_b</obj_property>
+      <obj_property name="ObjectShortName">wb_hit_b</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/reg_rs1" type="array">
+      <obj_property name="ElementShortName">reg_rs1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">reg_rs1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/reg_rs2" type="array">
+      <obj_property name="ElementShortName">reg_rs2[31:0]</obj_property>
+      <obj_property name="ObjectShortName">reg_rs2[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/id_opcode" type="array">
+      <obj_property name="ElementShortName">id_opcode[6:0]</obj_property>
+      <obj_property name="ObjectShortName">id_opcode[6:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/id_uses_rs1" type="logic">
+      <obj_property name="ElementShortName">id_uses_rs1</obj_property>
+      <obj_property name="ObjectShortName">id_uses_rs1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/id_uses_rs2" type="logic">
+      <obj_property name="ElementShortName">id_uses_rs2</obj_property>
+      <obj_property name="ObjectShortName">id_uses_rs2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_riscv_core/stall_needed" type="logic">
+      <obj_property name="ElementShortName">stall_needed</obj_property>
+      <obj_property name="ObjectShortName">stall_needed</obj_property>
    </wvobject>
 </wave_config>

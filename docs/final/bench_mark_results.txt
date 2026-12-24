@@ -149,10 +149,350 @@ Redirects    : 0
 Result       : PASS
 =========================================
 =========================================
+Test         : 8 shifts and overflow
+Cycles       : 22
+Instructions : 18
+CPI          : 1.2222
+IPC          : 0.8182
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 9 byte positions
+Cycles       : 17
+Instructions : 13
+CPI          : 1.3077
+IPC          : 0.7647
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 10.1 misaligned LH
+Cycles       : 6
+Instructions : 2
+CPI          : 3.0000
+IPC          : 0.3333
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 10.2 misaligned SH
+Cycles       : 8
+Instructions : 4
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 11 EX/MEM forwarding
+Cycles       : 7
+Instructions : 3
+CPI          : 2.3333
+IPC          : 0.4286
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 12 MEM/WB forwarding
+Cycles       : 8
+Instructions : 4
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 13.1 forwarding priority rs1
+Cycles       : 9
+Instructions : 5
+CPI          : 1.8000
+IPC          : 0.5556
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 13.2 forwarding priority rs2
+Cycles       : 9
+Instructions : 5
+CPI          : 1.8000
+IPC          : 0.5556
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 14.1 WB to ID bypass
+Cycles       : 9
+Instructions : 5
+CPI          : 1.8000
+IPC          : 0.5556
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 14.2 x0 never forwarded
+Cycles       : 7
+Instructions : 3
+CPI          : 2.3333
+IPC          : 0.4286
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 15.1 load-use hazard
+Cycles       : 10
+Instructions : 5
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 1
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 15.2 load-use hazard rs2
+Cycles       : 10
+Instructions : 5
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 1
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 15.3 load without stall
+Cycles       : 10
+Instructions : 6
+CPI          : 1.6667
+IPC          : 0.6000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 16.1 false hazard I-type
+Cycles       : 9
+Instructions : 5
+CPI          : 1.8000
+IPC          : 0.5556
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 16.2 false hazard U-type
+Cycles       : 9
+Instructions : 5
+CPI          : 1.8000
+IPC          : 0.5556
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 16.3 load to x0
+Cycles       : 9
+Instructions : 5
+CPI          : 1.8000
+IPC          : 0.5556
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 17.1 branch forwarding
+Cycles       : 14
+Instructions : 6
+CPI          : 2.3333
+IPC          : 0.4286
+Stalls       : 0
+Redirects    : 2
+Result       : PASS
+=========================================
+=========================================
+Test         : 17.2 load then branch
+Cycles       : 12
+Instructions : 5
+CPI          : 2.4000
+IPC          : 0.4167
+Stalls       : 1
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 18.1 branch flush
+Cycles       : 10
+Instructions : 4
+CPI          : 2.5000
+IPC          : 0.4000
+Stalls       : 0
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 18.2 flushed store and illegal
+Cycles       : 9
+Instructions : 3
+CPI          : 3.0000
+IPC          : 0.3333
+Stalls       : 0
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 18.3 flushed EBREAK
+Cycles       : 9
+Instructions : 3
+CPI          : 3.0000
+IPC          : 0.3333
+Stalls       : 0
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 18.4 branch not taken
+Cycles       : 9
+Instructions : 5
+CPI          : 1.8000
+IPC          : 0.5556
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 19.1 store data EX/MEM
+Cycles       : 8
+Instructions : 4
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 19.2 store data and address
+Cycles       : 8
+Instructions : 4
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 19.3 load then store
+Cycles       : 10
+Instructions : 5
+CPI          : 2.0000
+IPC          : 0.5000
+Stalls       : 1
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 20.1 ALU then JALR
+Cycles       : 10
+Instructions : 4
+CPI          : 2.5000
+IPC          : 0.4000
+Stalls       : 0
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 20.2 load then JALR
+Cycles       : 13
+Instructions : 6
+CPI          : 2.1667
+IPC          : 0.4615
+Stalls       : 1
+Redirects    : 1
+Result       : PASS
+=========================================
+=========================================
+Test         : 20.3 nested calls
+Cycles       : 22
+Instructions : 10
+CPI          : 2.2000
+IPC          : 0.4545
+Stalls       : 0
+Redirects    : 4
+Result       : PASS
+=========================================
+=========================================
+Test         : 21.1 protection after EBREAK
+Cycles       : 7
+Instructions : 3
+CPI          : 2.3333
+IPC          : 0.4286
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 21.2 oldest exception first (MEM)
+Cycles       : 5
+Instructions : 1
+CPI          : 5.0000
+IPC          : 0.2000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 21.3 oldest exception first (ID)
+Cycles       : 5
+Instructions : 1
+CPI          : 5.0000
+IPC          : 0.2000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 21.4 store after exception
+Cycles       : 5
+Instructions : 1
+CPI          : 5.0000
+IPC          : 0.2000
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 21.5 reset after halt
+Cycles       : 6
+Instructions : 2
+CPI          : 3.0000
+IPC          : 0.3333
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
+Test         : 21.6 reset during a program
+Cycles       : 6
+Instructions : 2
+CPI          : 3.0000
+IPC          : 0.3333
+Stalls       : 0
+Redirects    : 0
+Result       : PASS
+=========================================
+=========================================
        RV32I VERIFICATION SUMMARY
 =========================================
-Total tests      : 15
-Passed tests     : 15
+Total tests      : 49
+Passed tests     : 49
 Failed tests     : 0
 Assertion errors : 0
 FINAL RESULT     : PASS
