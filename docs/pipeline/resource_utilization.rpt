@@ -1,13 +1,13 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date         : Thu Dec 24 01:12:43 2026
+| Date         : Thu Dec 24 13:45:43 2026
 | Host         : LAPTOP-LECNHT8B running 64-bit major release  (build 9200)
 | Command      : report_utilization -file C:/Users/aitze/Documents/RISCV-P_SV/docs/pipeline/resource_utilization.rpt
 | Design       : riscv_core
 | Device       : xc7a35tcpg236-1
 | Speed File   : -1
-| Design State : Synthesized
+| Design State : Routed
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
 Utilization Design Information
@@ -16,14 +16,15 @@ Table of Contents
 -----------------
 1. Slice Logic
 1.1 Summary of Registers by Type
-2. Memory
-3. DSP
-4. IO and GT Specific
-5. Clocking
-6. Specific Feature
-7. Primitives
-8. Black Boxes
-9. Instantiated Netlists
+2. Slice Logic Distribution
+3. Memory
+4. DSP
+5. IO and GT Specific
+6. Clocking
+7. Specific Feature
+8. Primitives
+9. Black Boxes
+10. Instantiated Netlists
 
 1. Slice Logic
 --------------
@@ -31,10 +32,10 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*                | 1078 |     0 |          0 |     20800 |  5.18 |
-|   LUT as Logic             | 1030 |     0 |          0 |     20800 |  4.95 |
-|   LUT as Memory            |   48 |     0 |          0 |      9600 |  0.50 |
-|     LUT as Distributed RAM |   48 |     0 |            |           |       |
+| Slice LUTs                 | 1119 |     0 |          0 |     20800 |  5.38 |
+|   LUT as Logic             | 1075 |     0 |          0 |     20800 |  5.17 |
+|   LUT as Memory            |   44 |     0 |          0 |      9600 |  0.46 |
+|     LUT as Distributed RAM |   44 |     0 |            |           |       |
 |     LUT as Shift Register  |    0 |     0 |            |           |       |
 | Slice Registers            |  550 |     0 |          0 |     41600 |  1.32 |
 |   Register as Flip Flop    |  550 |     0 |          0 |     41600 |  1.32 |
@@ -43,9 +44,7 @@ Table of Contents
 | F8 Muxes                   |    0 |     0 |          0 |      8150 |  0.00 |
 | Unique Control Sets        |    5 |       |          0 |      8150 |  0.06 |
 +----------------------------+------+-------+------------+-----------+-------+
-* Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
-Warning! LUT value is adjusted to account for LUT combining.
-Warning! For any ECO changes, please run place_design if there are unplaced instances
+* Warning! LUT value is adjusted to account for LUT combining.
 ** Note: Available Control Sets calculated as Slice * 1, Review the Control Sets Report for more information regarding control sets.
 
 
@@ -68,7 +67,37 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-------+--------------+-------------+--------------+
 
 
-2. Memory
+2. Slice Logic Distribution
+---------------------------
+
++--------------------------------------------+------+-------+------------+-----------+-------+
+|                  Site Type                 | Used | Fixed | Prohibited | Available | Util% |
++--------------------------------------------+------+-------+------------+-----------+-------+
+| Slice                                      |  316 |     0 |          0 |      8150 |  3.88 |
+|   SLICEL                                   |  192 |     0 |            |           |       |
+|   SLICEM                                   |  124 |     0 |            |           |       |
+| LUT as Logic                               | 1075 |     0 |          0 |     20800 |  5.17 |
+|   using O5 output only                     |    0 |       |            |           |       |
+|   using O6 output only                     |  952 |       |            |           |       |
+|   using O5 and O6                          |  123 |       |            |           |       |
+| LUT as Memory                              |   44 |     0 |          0 |      9600 |  0.46 |
+|   LUT as Distributed RAM                   |   44 |     0 |            |           |       |
+|     using O5 output only                   |    0 |       |            |           |       |
+|     using O6 output only                   |    0 |       |            |           |       |
+|     using O5 and O6                        |   44 |       |            |           |       |
+|   LUT as Shift Register                    |    0 |     0 |            |           |       |
+|     using O5 output only                   |    0 |       |            |           |       |
+|     using O6 output only                   |    0 |       |            |           |       |
+|     using O5 and O6                        |    0 |       |            |           |       |
+| Slice Registers                            |  550 |     0 |          0 |     41600 |  1.32 |
+|   Register driven from within the Slice    |  222 |       |            |           |       |
+|   Register driven from outside the Slice   |  328 |       |            |           |       |
+|     LUT in front of the register is unused |   66 |       |            |           |       |
+|     LUT in front of the register is used   |  262 |       |            |           |       |
++--------------------------------------------+------+-------+------------+-----------+-------+
+
+
+3. Memory
 ---------
 
 +----------------+------+-------+------------+-----------+-------+
@@ -81,7 +110,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 * Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E1 or one FIFO18E1. However, if a FIFO18E1 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E1
 
 
-3. DSP
+4. DSP
 ------
 
 +-----------+------+-------+------------+-----------+-------+
@@ -91,7 +120,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-----------+------+-------+------------+-----------+-------+
 
 
-4. IO and GT Specific
+5. IO and GT Specific
 ---------------------
 
 +-----------------------------+------+-------+------------+-----------+-------+
@@ -116,7 +145,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-----------------------------+------+-------+------------+-----------+-------+
 
 
-5. Clocking
+6. Clocking
 -----------
 
 +------------+------+-------+------------+-----------+-------+
@@ -132,7 +161,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +------------+------+-------+------------+-----------+-------+
 
 
-6. Specific Feature
+7. Specific Feature
 -------------------
 
 +-------------+------+-------+------------+-----------+-------+
@@ -150,7 +179,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-------------+------+-------+------------+-----------+-------+
 
 
-7. Primitives
+8. Primitives
 -------------
 
 +----------+------+---------------------+
@@ -170,7 +199,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 
 
-8. Black Boxes
+9. Black Boxes
 --------------
 
 +----------+------+
@@ -178,8 +207,8 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+
 
 
-9. Instantiated Netlists
-------------------------
+10. Instantiated Netlists
+-------------------------
 
 +----------+------+
 | Ref Name | Used |
