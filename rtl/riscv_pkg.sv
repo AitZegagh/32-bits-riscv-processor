@@ -130,7 +130,6 @@ package riscv_pkg;
         
         typedef struct packed{
             word_t pc;
-            word_t pc_plus4;
             logic valid;
             
             
@@ -156,26 +155,23 @@ package riscv_pkg;
         
         
         
-        typedef struct packed{
-            word_t pc;
-            word_t pc_plus4;
-            logic valid;
-            
-            
-            word_t alu_result;
-            word_t load_data;
-            reg_addr_t rd_addr;
-            
-            logic reg_write;
-            wb_sel_t wb_sel;
-            
-            
-            logic illegal_instr;
-            logic instr_misaligned;
-            logic misaligned;
-            sys_op_t sys_op;
-            
-        }mem_wb_t;
+      typedef struct packed {
+        // Instruction information
+        word_t pc;
+        logic valid;
+        // Preselected write-back data
+        word_t wb_data;
+        reg_addr_t rd_addr;
+        // Write-back control
+        logic reg_write;
+
+        //Exception information
+        logic illegal_instr;
+        logic instr_misaligned;
+        logic misaligned;
+        sys_op_t sys_op;
+
+    } mem_wb_t;
           
                       
     

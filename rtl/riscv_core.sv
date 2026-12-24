@@ -344,8 +344,8 @@ import riscv_pkg::*;
 
     //================ EXECUTION (EX) ================
 
-    // EX/MEM forwarding data : select ALU result or return address
-    assign ex_mem_forward_data = (ex_mem_q.wb_sel == WB_PC4)? ex_mem_q.pc_plus4 : ex_mem_q.alu_result;
+    // Forward the execution result directly from the EX/MEM register
+    assign ex_mem_forward_data = ex_mem_q.alu_result;
     
     // Forwarding multiplexers : select the correct register operands befure Execution
     always_comb begin
@@ -412,10 +412,10 @@ import riscv_pkg::*;
 
     // Prepare execution results, store data and control signals for the EX/MEM register
     assign ex_mem_d.pc       = id_ex_q.pc;
-    assign ex_mem_d.pc_plus4 = id_ex_q.pc_plus4;
     assign ex_mem_d.valid    = id_ex_q.valid;
 
-    assign ex_mem_d.alu_result = alu_result;
+    // Select the return address for jump instructions before EX/MEM
+    assign ex_mem_d.alu_result = (id_ex_q.wb_sel == WB_PC4)? id_ex_q.pc_plus4 : alu_result;
     assign ex_mem_d.store_data = forwarded_rs2;
     assign ex_mem_d.rd_addr    = id_ex_q.rd_addr;
 
@@ -466,17 +466,16 @@ import riscv_pkg::*;
     assign mem_rdata     = mem_rdata_i;
 
     // Prepare memory results and control signals for the MEM/WB register
-    assign mem_wb_d.pc       = ex_mem_q.pc;
-    assign mem_wb_d.pc_plus4 = ex_mem_q.pc_plus4;
-    assign mem_wb_d.valid    = ex_mem_q.valid;
+    assign mem_wb_d.pc    = ex_mem_q.pc;
+    assign mem_wb_d.valid = ex_mem_q.valid;
 
-    assign mem_wb_d.alu_result = ex_mem_q.alu_result;
-    assign mem_wb_d.load_data  = load_data;
-    assign mem_wb_d.rd_addr    = ex_mem_q.rd_addr;
+    // Early write-back selection between load data and execution result
+    assign mem_wb_d.wb_data = (ex_mem_q.wb_sel == WB_MEM) ? load_data: ex_mem_q.alu_result;
 
+    assign mem_wb_d.rd_addr   = ex_mem_q.rd_addr;
     assign mem_wb_d.reg_write = ex_mem_q.reg_write;
-    assign mem_wb_d.wb_sel    = ex_mem_q.wb_sel;
 
+    // Propagate exception information
     assign mem_wb_d.illegal_instr    = ex_mem_q.illegal_instr;
     assign mem_wb_d.instr_misaligned = ex_mem_q.instr_misaligned;
     assign mem_wb_d.misaligned       = misaligned;
@@ -494,15 +493,9 @@ import riscv_pkg::*;
 
     //================ WRITE BACK (WB) ================
 
-    // Write-back multiplexer : selects the data to write into the destination register
-    always_comb begin
-        case (mem_wb_q.wb_sel)
-            WB_ALU  : wb_data = mem_wb_q.alu_result;
-            WB_MEM  : wb_data = mem_wb_q.load_data;
-            WB_PC4  : wb_data = mem_wb_q.pc_plus4;
-            default : wb_data = '0;
-        endcase
-    end
+   
+    // Write-back data selected in MEM and registered in MEM/WB
+    assign wb_data = mem_wb_q.wb_data;
 
     // Now we implement protection during reset or misaligned access
     assign reg_write_en = mem_wb_q.reg_write &&
