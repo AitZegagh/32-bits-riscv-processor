@@ -108,9 +108,7 @@ import riscv_pkg::*;
     word_t       operand_a;
     word_t       operand_b;
     
-    // Execution (EX) - Forwarding control signals
-    logic [1:0] forward_a;
-    logic [1:0] forward_b;
+  
     
    // Execution (EX) - Forwarded register operands
     word_t  forwarded_rs1; //Updated value of RS1
@@ -256,6 +254,31 @@ import riscv_pkg::*;
         .id_ex_rd_addr_i   (id_ex_q.rd_addr),
         .load_use_hazard_o (load_use_hazard)
      );
+     
+     
+    // Early forwarding detection : compute forwarding selections
+    // during decode for use in the next execution cycle
+
+    forwarding_unit u_forwarding_unit (
+        // Source registers of the instruction currently in ID
+        .rs1_addr_i (rs1_addr),
+        .rs2_addr_i(rs2_addr),
+
+        // Current EX instruction will enter MEM next cycle
+        .ex_mem_rd_addr_i   (id_ex_q.rd_addr),
+        .ex_mem_reg_write_i (id_ex_q.reg_write),
+        .ex_mem_valid_i     (id_ex_q.valid),
+        .ex_mem_mem_read_i  (id_ex_q.mem_read),
+        
+        // Current MEM instruction will enter WB next cycle
+        .mem_wb_rd_addr_i   (ex_mem_q.rd_addr),
+        .mem_wb_reg_write_i (ex_mem_q.reg_write),
+        .mem_wb_valid_i     (ex_mem_q.valid),
+
+        // Store forwarding selections in the ID/EX register
+        .forward_a_o (id_ex_d.forward_a),
+        .forward_b_o (id_ex_d.forward_b)
+    );
         
     // Register file : reads source registers and writes back execution results
     register_file u_register_file (
@@ -289,8 +312,7 @@ import riscv_pkg::*;
                            (mem_wb_q.rd_addr != 5'd0) &&
                            (mem_wb_q.rd_addr == rs2_addr))
                            ? wb_data : rs2_data;
-    assign id_ex_d.rs1_addr = rs1_addr;
-    assign id_ex_d.rs2_addr = rs2_addr;
+    
     assign id_ex_d.rd_addr  = rd_addr;
 
     assign id_ex_d.alu_op      = alu_op;
@@ -321,37 +343,13 @@ import riscv_pkg::*;
 
 
     //================ EXECUTION (EX) ================
-    
-    // Forwarding unit : detects data dependencies and selects the most recent available register values
-    
-    forwarding_unit u_forwarding_unit (
-        // ID/EX source registers
-        .rs1_addr_i  (id_ex_q.rs1_addr),
-        .rs2_addr_i  (id_ex_q.rs2_addr),
 
-        // EX/MEM destination register and control signals
-        .ex_mem_rd_addr_i   (ex_mem_q.rd_addr),
-        .ex_mem_reg_write_i (ex_mem_q.reg_write),
-        .ex_mem_valid_i     (ex_mem_q.valid),
-        .ex_mem_mem_read_i  (ex_mem_q.mem_read),
-
-        // MEM/WB destination register and control signals
-        .mem_wb_rd_addr_i   (mem_wb_q.rd_addr),
-        .mem_wb_reg_write_i (mem_wb_q.reg_write),
-        .mem_wb_valid_i     (mem_wb_q.valid),
-
-        // Forwarding selection signals
-        .forward_a_o        (forward_a),
-        .forward_b_o        (forward_b)
-    );
-    
-    
     // EX/MEM forwarding data : select ALU result or return address
     assign ex_mem_forward_data = (ex_mem_q.wb_sel == WB_PC4)? ex_mem_q.pc_plus4 : ex_mem_q.alu_result;
     
     // Forwarding multiplexers : select the correct register operands befure Execution
     always_comb begin
-        case(forward_a)
+        case(id_ex_q.forward_a)
             2'b00 : forwarded_rs1=id_ex_q.rs1_data;
             2'b01 : forwarded_rs1=wb_data;
             2'b10 : forwarded_rs1=ex_mem_forward_data;
@@ -359,7 +357,7 @@ import riscv_pkg::*;
          endcase
          
          
-         case(forward_b)
+         case(id_ex_q.forward_b)
             2'b00 : forwarded_rs2=id_ex_q.rs2_data;
             2'b01 : forwarded_rs2=wb_data;
             2'b10 : forwarded_rs2=ex_mem_forward_data;

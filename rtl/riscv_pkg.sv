@@ -98,8 +98,9 @@ package riscv_pkg;
         //Register information
         word_t rs1_data;
         word_t rs2_data;
-        reg_addr_t rs1_addr;
-        reg_addr_t rs2_addr;
+        // Forwarding selections computed during instruction decode
+        logic [1:0] forward_a;
+        logic [1:0] forward_b;
         reg_addr_t rd_addr;     
         
         //Execution control

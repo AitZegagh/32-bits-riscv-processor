@@ -1,0 +1,436 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Thu Dec 24 02:12:11 2026
+| Host         : LAPTOP-LECNHT8B running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 5 -file C:/Users/aitze/Documents/RISCV-P_SV/docs/pipeline_optimization/early_forwarding/critical_path.rpt
+| Design       : riscv_core
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.542ns  (required time - arrival time)
+  Source:                 u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_program_counter/pc_o_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.483ns  (logic 3.178ns (33.513%)  route 6.305ns (66.487%))
+  Logic Levels:           16  (CARRY4=8 LUT4=2 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.973     0.973    u_ex_mem_reg/clk_i
+                         FDRE                                         r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/Q
+                         net (fo=33, unplaced)        0.813     2.242    u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]_0[1]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.537 r  u_ex_mem_reg/ex_mem_o[store_data][12]_i_2/O
+                         net (fo=2, unplaced)         0.460     2.997    u_id_ex_reg/ex_mem_forward_data[12]
+                         LUT5 (Prop_lut5_I4_O)        0.124     3.121 r  u_id_ex_reg/i__carry__0_i_11/O
+                         net (fo=9, unplaced)         0.490     3.611    u_id_ex_reg/forwarded_rs1[12]
+                         LUT4 (Prop_lut4_I1_O)        0.124     3.735 r  u_id_ex_reg/result_o0_carry__2_i_4/O
+                         net (fo=16, unplaced)        1.165     4.900    u_id_ex_reg/id_ex_o_reg[alu_src_a][0]_0[12]
+                         LUT6 (Prop_lut6_I1_O)        0.124     5.024 r  u_id_ex_reg/ex_mem_o[alu_result][4]_i_8/O
+                         net (fo=5, unplaced)         0.930     5.954    u_id_ex_reg/ex_mem_o[alu_result][4]_i_8_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     6.078 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_6/O
+                         net (fo=2, unplaced)         0.913     6.991    u_id_ex_reg/ex_mem_o[alu_result][2]_i_6_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     7.115 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_4/O
+                         net (fo=1, unplaced)         0.449     7.564    u_id_ex_reg/ex_mem_o[alu_result][2]_i_4_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124     7.688 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_1/O
+                         net (fo=3, unplaced)         0.437     8.125    u_id_ex_reg/id_ex_o_reg[alu_op][2]_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.249 r  u_id_ex_reg/pc_o[4]_i_2/O
+                         net (fo=1, unplaced)         0.639     8.888    u_id_ex_reg/pc_o[4]_i_2_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520     9.408 r  u_id_ex_reg/pc_o_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     9.417    u_id_ex_reg/pc_o_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.534 r  u_id_ex_reg/pc_o_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.534    u_id_ex_reg/pc_o_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.651 r  u_id_ex_reg/pc_o_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.651    u_id_ex_reg/pc_o_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.768 r  u_id_ex_reg/pc_o_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.768    u_id_ex_reg/pc_o_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.885 r  u_id_ex_reg/pc_o_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.885    u_id_ex_reg/pc_o_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.002 r  u_id_ex_reg/pc_o_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000    10.002    u_id_ex_reg/pc_o_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.119 r  u_id_ex_reg/pc_o_reg[28]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000    10.119    u_id_ex_reg/pc_o_reg[28]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337    10.456 r  u_id_ex_reg/pc_o_reg[31]_i_2/O[1]
+                         net (fo=1, unplaced)         0.000    10.456    u_program_counter/pc_o_reg[31]_1[1]
+                         FDRE                                         r  u_program_counter/pc_o_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.924    10.924    u_program_counter/clk_i
+                         FDRE                                         r  u_program_counter/pc_o_reg[30]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_D)        0.109    10.998    u_program_counter/pc_o_reg[30]
+  -------------------------------------------------------------------
+                         required time                         10.998    
+                         arrival time                         -10.456    
+  -------------------------------------------------------------------
+                         slack                                  0.542    
+
+Slack (MET) :             0.623ns  (required time - arrival time)
+  Source:                 u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_program_counter/pc_o_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.402ns  (logic 3.097ns (32.940%)  route 6.305ns (67.060%))
+  Logic Levels:           16  (CARRY4=8 LUT4=2 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.973     0.973    u_ex_mem_reg/clk_i
+                         FDRE                                         r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/Q
+                         net (fo=33, unplaced)        0.813     2.242    u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]_0[1]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.537 r  u_ex_mem_reg/ex_mem_o[store_data][12]_i_2/O
+                         net (fo=2, unplaced)         0.460     2.997    u_id_ex_reg/ex_mem_forward_data[12]
+                         LUT5 (Prop_lut5_I4_O)        0.124     3.121 r  u_id_ex_reg/i__carry__0_i_11/O
+                         net (fo=9, unplaced)         0.490     3.611    u_id_ex_reg/forwarded_rs1[12]
+                         LUT4 (Prop_lut4_I1_O)        0.124     3.735 r  u_id_ex_reg/result_o0_carry__2_i_4/O
+                         net (fo=16, unplaced)        1.165     4.900    u_id_ex_reg/id_ex_o_reg[alu_src_a][0]_0[12]
+                         LUT6 (Prop_lut6_I1_O)        0.124     5.024 r  u_id_ex_reg/ex_mem_o[alu_result][4]_i_8/O
+                         net (fo=5, unplaced)         0.930     5.954    u_id_ex_reg/ex_mem_o[alu_result][4]_i_8_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     6.078 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_6/O
+                         net (fo=2, unplaced)         0.913     6.991    u_id_ex_reg/ex_mem_o[alu_result][2]_i_6_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     7.115 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_4/O
+                         net (fo=1, unplaced)         0.449     7.564    u_id_ex_reg/ex_mem_o[alu_result][2]_i_4_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124     7.688 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_1/O
+                         net (fo=3, unplaced)         0.437     8.125    u_id_ex_reg/id_ex_o_reg[alu_op][2]_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.249 r  u_id_ex_reg/pc_o[4]_i_2/O
+                         net (fo=1, unplaced)         0.639     8.888    u_id_ex_reg/pc_o[4]_i_2_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520     9.408 r  u_id_ex_reg/pc_o_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     9.417    u_id_ex_reg/pc_o_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.534 r  u_id_ex_reg/pc_o_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.534    u_id_ex_reg/pc_o_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.651 r  u_id_ex_reg/pc_o_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.651    u_id_ex_reg/pc_o_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.768 r  u_id_ex_reg/pc_o_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.768    u_id_ex_reg/pc_o_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.885 r  u_id_ex_reg/pc_o_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.885    u_id_ex_reg/pc_o_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.002 r  u_id_ex_reg/pc_o_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000    10.002    u_id_ex_reg/pc_o_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.119 r  u_id_ex_reg/pc_o_reg[28]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000    10.119    u_id_ex_reg/pc_o_reg[28]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    10.375 r  u_id_ex_reg/pc_o_reg[31]_i_2/O[2]
+                         net (fo=1, unplaced)         0.000    10.375    u_program_counter/pc_o_reg[31]_1[2]
+                         FDRE                                         r  u_program_counter/pc_o_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.924    10.924    u_program_counter/clk_i
+                         FDRE                                         r  u_program_counter/pc_o_reg[31]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_D)        0.109    10.998    u_program_counter/pc_o_reg[31]
+  -------------------------------------------------------------------
+                         required time                         10.998    
+                         arrival time                         -10.375    
+  -------------------------------------------------------------------
+                         slack                                  0.623    
+
+Slack (MET) :             0.647ns  (required time - arrival time)
+  Source:                 u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_program_counter/pc_o_reg[29]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.378ns  (logic 3.073ns (32.768%)  route 6.305ns (67.232%))
+  Logic Levels:           16  (CARRY4=8 LUT4=2 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.973     0.973    u_ex_mem_reg/clk_i
+                         FDRE                                         r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/Q
+                         net (fo=33, unplaced)        0.813     2.242    u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]_0[1]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.537 r  u_ex_mem_reg/ex_mem_o[store_data][12]_i_2/O
+                         net (fo=2, unplaced)         0.460     2.997    u_id_ex_reg/ex_mem_forward_data[12]
+                         LUT5 (Prop_lut5_I4_O)        0.124     3.121 r  u_id_ex_reg/i__carry__0_i_11/O
+                         net (fo=9, unplaced)         0.490     3.611    u_id_ex_reg/forwarded_rs1[12]
+                         LUT4 (Prop_lut4_I1_O)        0.124     3.735 r  u_id_ex_reg/result_o0_carry__2_i_4/O
+                         net (fo=16, unplaced)        1.165     4.900    u_id_ex_reg/id_ex_o_reg[alu_src_a][0]_0[12]
+                         LUT6 (Prop_lut6_I1_O)        0.124     5.024 r  u_id_ex_reg/ex_mem_o[alu_result][4]_i_8/O
+                         net (fo=5, unplaced)         0.930     5.954    u_id_ex_reg/ex_mem_o[alu_result][4]_i_8_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     6.078 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_6/O
+                         net (fo=2, unplaced)         0.913     6.991    u_id_ex_reg/ex_mem_o[alu_result][2]_i_6_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     7.115 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_4/O
+                         net (fo=1, unplaced)         0.449     7.564    u_id_ex_reg/ex_mem_o[alu_result][2]_i_4_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124     7.688 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_1/O
+                         net (fo=3, unplaced)         0.437     8.125    u_id_ex_reg/id_ex_o_reg[alu_op][2]_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.249 r  u_id_ex_reg/pc_o[4]_i_2/O
+                         net (fo=1, unplaced)         0.639     8.888    u_id_ex_reg/pc_o[4]_i_2_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520     9.408 r  u_id_ex_reg/pc_o_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     9.417    u_id_ex_reg/pc_o_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.534 r  u_id_ex_reg/pc_o_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.534    u_id_ex_reg/pc_o_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.651 r  u_id_ex_reg/pc_o_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.651    u_id_ex_reg/pc_o_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.768 r  u_id_ex_reg/pc_o_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.768    u_id_ex_reg/pc_o_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.885 r  u_id_ex_reg/pc_o_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.885    u_id_ex_reg/pc_o_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.002 r  u_id_ex_reg/pc_o_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000    10.002    u_id_ex_reg/pc_o_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.119 r  u_id_ex_reg/pc_o_reg[28]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000    10.119    u_id_ex_reg/pc_o_reg[28]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.232    10.351 r  u_id_ex_reg/pc_o_reg[31]_i_2/O[0]
+                         net (fo=1, unplaced)         0.000    10.351    u_program_counter/pc_o_reg[31]_1[0]
+                         FDRE                                         r  u_program_counter/pc_o_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.924    10.924    u_program_counter/clk_i
+                         FDRE                                         r  u_program_counter/pc_o_reg[29]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_D)        0.109    10.998    u_program_counter/pc_o_reg[29]
+  -------------------------------------------------------------------
+                         required time                         10.998    
+                         arrival time                         -10.351    
+  -------------------------------------------------------------------
+                         slack                                  0.647    
+
+Slack (MET) :             0.659ns  (required time - arrival time)
+  Source:                 u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_program_counter/pc_o_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.366ns  (logic 3.061ns (32.682%)  route 6.305ns (67.318%))
+  Logic Levels:           15  (CARRY4=7 LUT4=2 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.973     0.973    u_ex_mem_reg/clk_i
+                         FDRE                                         r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/Q
+                         net (fo=33, unplaced)        0.813     2.242    u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]_0[1]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.537 r  u_ex_mem_reg/ex_mem_o[store_data][12]_i_2/O
+                         net (fo=2, unplaced)         0.460     2.997    u_id_ex_reg/ex_mem_forward_data[12]
+                         LUT5 (Prop_lut5_I4_O)        0.124     3.121 r  u_id_ex_reg/i__carry__0_i_11/O
+                         net (fo=9, unplaced)         0.490     3.611    u_id_ex_reg/forwarded_rs1[12]
+                         LUT4 (Prop_lut4_I1_O)        0.124     3.735 r  u_id_ex_reg/result_o0_carry__2_i_4/O
+                         net (fo=16, unplaced)        1.165     4.900    u_id_ex_reg/id_ex_o_reg[alu_src_a][0]_0[12]
+                         LUT6 (Prop_lut6_I1_O)        0.124     5.024 r  u_id_ex_reg/ex_mem_o[alu_result][4]_i_8/O
+                         net (fo=5, unplaced)         0.930     5.954    u_id_ex_reg/ex_mem_o[alu_result][4]_i_8_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     6.078 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_6/O
+                         net (fo=2, unplaced)         0.913     6.991    u_id_ex_reg/ex_mem_o[alu_result][2]_i_6_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     7.115 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_4/O
+                         net (fo=1, unplaced)         0.449     7.564    u_id_ex_reg/ex_mem_o[alu_result][2]_i_4_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124     7.688 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_1/O
+                         net (fo=3, unplaced)         0.437     8.125    u_id_ex_reg/id_ex_o_reg[alu_op][2]_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.249 r  u_id_ex_reg/pc_o[4]_i_2/O
+                         net (fo=1, unplaced)         0.639     8.888    u_id_ex_reg/pc_o[4]_i_2_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520     9.408 r  u_id_ex_reg/pc_o_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     9.417    u_id_ex_reg/pc_o_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.534 r  u_id_ex_reg/pc_o_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.534    u_id_ex_reg/pc_o_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.651 r  u_id_ex_reg/pc_o_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.651    u_id_ex_reg/pc_o_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.768 r  u_id_ex_reg/pc_o_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.768    u_id_ex_reg/pc_o_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.885 r  u_id_ex_reg/pc_o_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.885    u_id_ex_reg/pc_o_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.002 r  u_id_ex_reg/pc_o_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000    10.002    u_id_ex_reg/pc_o_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337    10.339 r  u_id_ex_reg/pc_o_reg[28]_i_1/O[1]
+                         net (fo=1, unplaced)         0.000    10.339    u_program_counter/pc_o_reg[28]_0[1]
+                         FDRE                                         r  u_program_counter/pc_o_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.924    10.924    u_program_counter/clk_i
+                         FDRE                                         r  u_program_counter/pc_o_reg[26]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_D)        0.109    10.998    u_program_counter/pc_o_reg[26]
+  -------------------------------------------------------------------
+                         required time                         10.998    
+                         arrival time                         -10.339    
+  -------------------------------------------------------------------
+                         slack                                  0.659    
+
+Slack (MET) :             0.665ns  (required time - arrival time)
+  Source:                 u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_program_counter/pc_o_reg[28]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.360ns  (logic 3.055ns (32.639%)  route 6.305ns (67.361%))
+  Logic Levels:           15  (CARRY4=7 LUT4=2 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.973     0.973    u_ex_mem_reg/clk_i
+                         FDRE                                         r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]/Q
+                         net (fo=33, unplaced)        0.813     2.242    u_ex_mem_reg/ex_mem_o_reg[wb_sel][1]_0[1]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.537 r  u_ex_mem_reg/ex_mem_o[store_data][12]_i_2/O
+                         net (fo=2, unplaced)         0.460     2.997    u_id_ex_reg/ex_mem_forward_data[12]
+                         LUT5 (Prop_lut5_I4_O)        0.124     3.121 r  u_id_ex_reg/i__carry__0_i_11/O
+                         net (fo=9, unplaced)         0.490     3.611    u_id_ex_reg/forwarded_rs1[12]
+                         LUT4 (Prop_lut4_I1_O)        0.124     3.735 r  u_id_ex_reg/result_o0_carry__2_i_4/O
+                         net (fo=16, unplaced)        1.165     4.900    u_id_ex_reg/id_ex_o_reg[alu_src_a][0]_0[12]
+                         LUT6 (Prop_lut6_I1_O)        0.124     5.024 r  u_id_ex_reg/ex_mem_o[alu_result][4]_i_8/O
+                         net (fo=5, unplaced)         0.930     5.954    u_id_ex_reg/ex_mem_o[alu_result][4]_i_8_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     6.078 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_6/O
+                         net (fo=2, unplaced)         0.913     6.991    u_id_ex_reg/ex_mem_o[alu_result][2]_i_6_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     7.115 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_4/O
+                         net (fo=1, unplaced)         0.449     7.564    u_id_ex_reg/ex_mem_o[alu_result][2]_i_4_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124     7.688 r  u_id_ex_reg/ex_mem_o[alu_result][2]_i_1/O
+                         net (fo=3, unplaced)         0.437     8.125    u_id_ex_reg/id_ex_o_reg[alu_op][2]_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.249 r  u_id_ex_reg/pc_o[4]_i_2/O
+                         net (fo=1, unplaced)         0.639     8.888    u_id_ex_reg/pc_o[4]_i_2_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520     9.408 r  u_id_ex_reg/pc_o_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     9.417    u_id_ex_reg/pc_o_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.534 r  u_id_ex_reg/pc_o_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.534    u_id_ex_reg/pc_o_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.651 r  u_id_ex_reg/pc_o_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.651    u_id_ex_reg/pc_o_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.768 r  u_id_ex_reg/pc_o_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.768    u_id_ex_reg/pc_o_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.885 r  u_id_ex_reg/pc_o_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     9.885    u_id_ex_reg/pc_o_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.002 r  u_id_ex_reg/pc_o_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000    10.002    u_id_ex_reg/pc_o_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331    10.333 r  u_id_ex_reg/pc_o_reg[28]_i_1/O[3]
+                         net (fo=1, unplaced)         0.000    10.333    u_program_counter/pc_o_reg[28]_0[3]
+                         FDRE                                         r  u_program_counter/pc_o_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=631, unset)          0.924    10.924    u_program_counter/clk_i
+                         FDRE                                         r  u_program_counter/pc_o_reg[28]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_D)        0.109    10.998    u_program_counter/pc_o_reg[28]
+  -------------------------------------------------------------------
+                         required time                         10.998    
+                         arrival time                         -10.333    
+  -------------------------------------------------------------------
+                         slack                                  0.665    
+
+
+
+
