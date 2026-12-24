@@ -26,13 +26,13 @@ import riscv_pkg::*;
     );
     
     
-    always_ff@(posedge clk_i) begin 
+    // Capture decoded instruction unless the pipeline is stalled
+    // Reset and flush invalidate the instruction by clearing valid
+    always_ff @(posedge clk_i) begin
+        if (!stall_i)
+            id_ex_o <= id_ex_i;
+
         if (rst_i || flush_i)
-            id_ex_o<='0;
-        else if(stall_i)
-            id_ex_o<=id_ex_o;
-        else 
-            id_ex_o<=id_ex_i;
-            
+            id_ex_o.valid <= 1'b0;
     end
 endmodule

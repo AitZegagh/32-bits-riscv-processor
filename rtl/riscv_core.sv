@@ -143,10 +143,10 @@ import riscv_pkg::*;
     logic        exception;
     logic        halt;
 
-    // Freeze fetch and decode during a load-use hazard
-    // Freeze the entire pipeline during a processor halt
-    assign stall_pc     = halt || (load_use_hazard && !redirect);
-    assign stall_if_id  = halt || (load_use_hazard && !redirect);
+   
+    // Freeze fetch and decode during a load-use hazard or processor halt
+    assign stall_pc    = halt || load_use_hazard;
+    assign stall_if_id = halt || load_use_hazard;
     assign stall_id_ex  = halt;
     assign stall_ex_mem = halt;
     assign stall_mem_wb = halt;

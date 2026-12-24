@@ -30,13 +30,13 @@ import riscv_pkg::*;
     
     
     
-    always_ff@(posedge clk_i) begin 
+    // Capture memory results unless the pipeline is stalled
+    // Reset and flush invalidate the instruction by clearing valid
+    always_ff @(posedge clk_i) begin
+        if (!stall_i)
+            mem_wb_o <= mem_wb_i;
+
         if (rst_i || flush_i)
-            mem_wb_o<='0;
-        else if(stall_i)
-            mem_wb_o<=mem_wb_o;
-        else 
-            mem_wb_o<=mem_wb_i;
-            
+            mem_wb_o.valid <= 1'b0;
     end
 endmodule

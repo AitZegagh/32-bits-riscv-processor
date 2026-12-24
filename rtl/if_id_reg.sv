@@ -26,14 +26,14 @@ import riscv_pkg::*;
     );
     
     
-    always_ff@(posedge clk_i) begin
+    // Capture fetched instruction unless the pipeline is stalled
+    // Reset and flush invalidate the instruction by clearing valid
+    always_ff @(posedge clk_i) begin
+        if (!stall_i)
+            if_id_o <= if_id_i;
+
         if (rst_i || flush_i)
-            if_id_o<='0;
-        else if(stall_i)
-            if_id_o<=if_id_o;
-        else 
-            if_id_o<=if_id_i;
-       
+            if_id_o.valid <= 1'b0;
     end
     
 endmodule
