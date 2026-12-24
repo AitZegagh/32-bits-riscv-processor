@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 3410 549"
+     preserveAspectRatio="xMidYMid meet"
+     version="1.1"
+     baseProfile="full"
+     xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:ev="http://www.w3.org/2001/xml-events"
+     xml:space="preserve">
+<title>riscv_core</title>
+<desc>Nlview schematic (SVG)</desc>
+<clipPath id="clippingbbox">
+<rect x="0" y="0" width="3410" height="549" />
+</clipPath>
+<g stroke="#8bc34a"
+   stroke-width="1"
+   stroke-linecap="butt"
+   stroke-linejoin="miter"
+   stroke-miterlimit="4"
+   stroke-dasharray="none"
+   stroke-dashoffset="0"
+   fill="none"
+   font-family="Helvetica"
+   font-style="normal"
+   font-size="12"
+   writing-mode="lr-tb"
+   cursor="crosshair"
+   clip-path="url(#clippingbbox)">
+<path d="M0 0h3410v550h-3410z" stroke="none" fill="white" />
+<path d="M2358 40h924l3 1l3 1l1 3l1 3v164l-1 3l-1 3l-3 1l-3 1h-924l-3 -1l-3 -1l-1 -3l-1 -3v-164l1 -3l1 -3l3 -1z" stroke="none" fill="white" />
+<g stroke="#575d6c">
+<path d="M2358 40h924" />
+<path d="M3282,40 A7.83511,7.83511 1.61334 0,1 3290,48" />
+<path d="M3290 48v164" />
+<path d="M3290,212 A7.83511,7.83511 1.61334 0,1 3282,220" />
+<path d="M3282 220h-924" />
+<path d="M2358,220 A7.83511,7.83511 1.61334 0,1 2350,212" />
+<path d="M2350 212v-164" />
+<path d="M2350,48 A7.83511,7.83511 1.61334 0,1 2358,40" />
+</g>
+<g stroke="#575d6c" stroke-width="3">
+<path d="M2355 51h12" />
+</g>
+<g stroke="#575d6c">
+<path d="M2353 43h16v16h-16z" />
+<text x="2820" y="38" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">u_branch_unit</text>
+<text x="2820" y="222" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">branch_unit</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M2340 140h10" />
+<text x="2348" y="138" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">...ken_o0_inferred__3/i__carry__1_1[3:0]</text>
+<path d="M3300 140h-10" />
+<text x="3292" y="138" fill="#1c1f28" stroke-width="0" font-size="10" dy="-1.33333">i__carry__2_i_8</text>
+<path d="M2360 140h-10" />
+<path d="M3280 140h10" />
+<path d="M128 80h1794l3 1l3 1l1 3l1 3v414l-1 3l-1 3l-3 1l-3 1h-1794l-3 -1l-3 -1l-1 -3l-1 -3v-414l1 -3l1 -3l3 -1z" stroke="none" fill="white" />
+</g>
+<g stroke="#575d6c">
+<path d="M128 80h1794" />
+<path d="M1922,80 A7.83511,7.83511 1.61334 0,1 1930,88" />
+<path d="M1930 88v414" />
+<path d="M1930,502 A7.83511,7.83511 1.61334 0,1 1922,510" />
+<path d="M1922 510h-1794" />
+<path d="M128,510 A7.83511,7.83511 1.61334 0,1 120,502" />
+<path d="M120 502v-414" />
+<path d="M120,88 A7.83511,7.83511 1.61334 0,1 128,80" />
+</g>
+<g stroke="#575d6c" stroke-width="3">
+<path d="M125 91h12" />
+</g>
+<g stroke="#575d6c">
+<path d="M123 83h16v16h-16z" />
+<text x="1025" y="78" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">u_id_ex_reg</text>
+<text x="1025" y="512" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">id_ex_reg</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M1940 140h-10" />
+<text x="1932" y="138" fill="#1c1f28" stroke-width="0" font-size="10" dy="-1.33333">id_ex_o_reg[rs2_data][14]_1[3:0]</text>
+<path d="M110 350h10" />
+<text x="118" y="348" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">pc_o[0]_i_3_0</text>
+<path d="M1940 450h-10" />
+<text x="1932" y="448" fill="#1c1f28" stroke-width="0" font-size="10" dy="-1.33333">pc_o_reg[31][2:0]</text>
+<path d="M1920 140h10" />
+<path d="M130 350h-10" />
+<path d="M1920 450h10" />
+<path d="M2358 360h121l3 1l3 1l1 3l1 3v144l-1 3l-1 3l-3 1l-3 1h-121l-3 -1l-3 -1l-1 -3l-1 -3v-144l1 -3l1 -3l3 -1z" stroke="none" fill="white" />
+</g>
+<g stroke="#575d6c">
+<path d="M2358 360h121" />
+<path d="M2479,360 A7.83511,7.83511 1.61334 0,1 2487,368" />
+<path d="M2487 368v144" />
+<path d="M2487,512 A7.83511,7.83511 1.61334 0,1 2479,520" />
+<path d="M2479 520h-121" />
+<path d="M2358,520 A7.83511,7.83511 1.61334 0,1 2350,512" />
+<path d="M2350 512v-144" />
+<path d="M2350,368 A7.83511,7.83511 1.61334 0,1 2358,360" />
+</g>
+<g stroke="#575d6c" stroke-width="3">
+<path d="M2355 371h12" />
+</g>
+<g stroke="#575d6c">
+<path d="M2353 363h16v16h-16z" />
+<text x="2418" y="358" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">u_program_counter</text>
+<text x="2418" y="522" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">program_counter</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M2340 450h10" />
+<text x="2348" y="448" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">pc_o_reg[31]_1[2:0]</text>
+<path d="M2360 450h-10" />
+<path d="M3060 110h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M3060 110h120v80h-120z" />
+<text x="3120" y="108" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">branch_taken_o0_inferred__3/i__carry__2</text>
+<text x="3120" y="192" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M3050 120h10" />
+<text x="3062" y="120" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M3050 140h10" />
+<text x="3062" y="140" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M3190 140h-10" />
+<text x="3178" y="140" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M3190 160h-10" />
+<text x="3178" y="160" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<text x="3182" y="159" fill="black" stroke-width="0" font-size="8" dy="-1.06667">n/c</text>
+<path d="M3050 160h10" />
+<text x="3062" y="160" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M3050 180h10" />
+<text x="3062" y="180" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M1750 400h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1750 400h120v80h-120z" />
+<text x="1810" y="398" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[31]_i_2</text>
+<text x="1810" y="482" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M1740 410h10" />
+<text x="1752" y="410" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M1740 430h10" />
+<text x="1752" y="430" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M1880 430h-10" />
+<text x="1868" y="430" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<text x="1872" y="429" fill="black" stroke-width="0" font-size="8" dy="-1.06667">n/c</text>
+<path d="M1880 450h-10" />
+<text x="1868" y="450" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<path d="M1740 450h10" />
+<text x="1752" y="450" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M1740 470h10" />
+<text x="1752" y="470" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M1750 110h60v60h-60z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1750 110h60v60h-60z" />
+<text x="1780" y="108" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">i__carry__0_i_8</text>
+<text x="1780" y="172" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">LUT3</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M1820 140h-10" />
+<text x="1808" y="140" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O</text>
+<path d="M1740 120h10" />
+<text x="1752" y="120" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I0</text>
+<path d="M1740 140h10" />
+<text x="1752" y="140" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I1</text>
+<path d="M1740 160h10" />
+<text x="1752" y="160" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I2</text>
+<path d="M1390 170h60v100h-60z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1390 170h60v100h-60z" />
+<text x="1420" y="168" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">i__carry__0_i_16</text>
+<text x="1420" y="272" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">LUT5</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M1460 220h-10" />
+<text x="1448" y="220" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O</text>
+<path d="M1380 180h10" />
+<text x="1392" y="180" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I0</text>
+<path d="M1380 200h10" />
+<text x="1392" y="200" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I1</text>
+<path d="M1380 220h10" />
+<text x="1392" y="220" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I2</text>
+<path d="M1380 240h10" />
+<text x="1392" y="240" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I3</text>
+<path d="M1380 260h10" />
+<text x="1392" y="260" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I4</text>
+<path d="M1570 110h60v120h-60z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1570 110h60v120h-60z" />
+<text x="1600" y="108" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">i__carry__0_i_19</text>
+<text x="1600" y="232" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">LUT6</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M1640 160h-10" />
+<text x="1628" y="160" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O</text>
+<path d="M1560 120h10" />
+<text x="1572" y="120" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I0</text>
+<path d="M1560 140h10" />
+<text x="1572" y="140" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I1</text>
+<path d="M1560 160h10" />
+<text x="1572" y="160" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I2</text>
+<path d="M1560 180h10" />
+<text x="1572" y="180" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I3</text>
+<path d="M1560 200h10" />
+<text x="1572" y="200" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I4</text>
+<path d="M1560 220h10" />
+<text x="1572" y="220" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I5</text>
+<path d="M1210 190h60v100h-60z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1210 190h60v100h-60z" />
+<path d="M1210 213l7 -3l-7 -3" />
+<text x="1240" y="188" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">id_ex_o_reg[forward_a][0]</text>
+<text x="1240" y="292" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">FDRE</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M1280 240h-10" />
+<text x="1268" y="240" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">Q</text>
+<path d="M1200 210h10" />
+<text x="1219" y="210" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">C</text>
+<path d="M1200 230h10" />
+<text x="1212" y="230" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CE</text>
+<path d="M1200 250h10" />
+<text x="1212" y="250" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">D</text>
+<path d="M1200 270h10" />
+<text x="1212" y="270" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">R</text>
+<path d="M290 300h60v100h-60z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M290 300h60v100h-60z" />
+<text x="320" y="298" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o[0]_i_3</text>
+<text x="320" y="402" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">LUT5</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M360 350h-10" />
+<text x="348" y="350" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O</text>
+<path d="M280 310h10" />
+<text x="292" y="310" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I0</text>
+<path d="M280 330h10" />
+<text x="292" y="330" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I1</text>
+<path d="M280 350h10" />
+<text x="292" y="350" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I2</text>
+<path d="M280 370h10" />
+<text x="292" y="370" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I3</text>
+<path d="M280 390h10" />
+<text x="292" y="390" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I4</text>
+<path d="M170 320h60v100h-60z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M170 320h60v100h-60z" />
+<text x="200" y="318" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o[0]_i_8</text>
+<text x="200" y="422" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">LUT5</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M240 370h-10" />
+<text x="228" y="370" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O</text>
+<path d="M160 330h10" />
+<text x="172" y="330" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I0</text>
+<path d="M160 350h10" />
+<text x="172" y="350" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I1</text>
+<path d="M160 370h10" />
+<text x="172" y="370" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I2</text>
+<path d="M160 390h10" />
+<text x="172" y="390" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I3</text>
+<path d="M160 410h10" />
+<text x="172" y="410" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I4</text>
+<path d="M410 300h60v60h-60z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M410 300h60v60h-60z" />
+<text x="440" y="298" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o[4]_i_5</text>
+<text x="440" y="362" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">LUT3</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M480 330h-10" />
+<text x="468" y="330" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O</text>
+<path d="M400 310h10" />
+<text x="412" y="310" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I0</text>
+<path d="M400 330h10" />
+<text x="412" y="330" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I1</text>
+<path d="M400 350h10" />
+<text x="412" y="350" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">I2</text>
+<path d="M520 260h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M520 260h120v80h-120z" />
+<text x="580" y="258" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[4]_i_1</text>
+<text x="580" y="342" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M510 270h10" />
+<text x="522" y="270" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M510 290h10" />
+<text x="522" y="290" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M650 290h-10" />
+<text x="638" y="290" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M650 310h-10" />
+<text x="638" y="310" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<path d="M510 310h10" />
+<text x="522" y="310" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M510 330h10" />
+<text x="522" y="330" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M680 280h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M680 280h120v80h-120z" />
+<text x="740" y="278" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[8]_i_1</text>
+<text x="740" y="362" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M670 290h10" />
+<text x="682" y="290" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M670 310h10" />
+<text x="682" y="310" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M810 310h-10" />
+<text x="798" y="310" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M810 330h-10" />
+<text x="798" y="330" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<path d="M670 330h10" />
+<text x="682" y="330" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M670 350h10" />
+<text x="682" y="350" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M840 300h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M840 300h120v80h-120z" />
+<text x="900" y="298" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[12]_i_1</text>
+<text x="900" y="382" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M830 310h10" />
+<text x="842" y="310" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M830 330h10" />
+<text x="842" y="330" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M970 330h-10" />
+<text x="958" y="330" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M970 350h-10" />
+<text x="958" y="350" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<path d="M830 350h10" />
+<text x="842" y="350" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M830 370h10" />
+<text x="842" y="370" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M1000 320h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1000 320h120v80h-120z" />
+<text x="1060" y="318" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[16]_i_1</text>
+<text x="1060" y="402" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M990 330h10" />
+<text x="1002" y="330" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M990 350h10" />
+<text x="1002" y="350" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M1130 350h-10" />
+<text x="1118" y="350" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M1130 370h-10" />
+<text x="1118" y="370" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<path d="M990 370h10" />
+<text x="1002" y="370" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M990 390h10" />
+<text x="1002" y="390" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M1210 340h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1210 340h120v80h-120z" />
+<text x="1270" y="338" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[20]_i_1</text>
+<text x="1270" y="422" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M1200 350h10" />
+<text x="1212" y="350" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M1200 370h10" />
+<text x="1212" y="370" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M1340 370h-10" />
+<text x="1328" y="370" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M1340 390h-10" />
+<text x="1328" y="390" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<path d="M1200 390h10" />
+<text x="1212" y="390" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M1200 410h10" />
+<text x="1212" y="410" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M1390 360h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1390 360h120v80h-120z" />
+<text x="1450" y="358" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[24]_i_1</text>
+<text x="1450" y="442" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M1380 370h10" />
+<text x="1392" y="370" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M1380 390h10" />
+<text x="1392" y="390" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M1520 390h-10" />
+<text x="1508" y="390" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M1520 410h-10" />
+<text x="1508" y="410" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<path d="M1380 410h10" />
+<text x="1392" y="410" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M1380 430h10" />
+<text x="1392" y="430" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M1570 380h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M1570 380h120v80h-120z" />
+<text x="1630" y="378" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[28]_i_1</text>
+<text x="1630" y="462" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M1560 390h10" />
+<text x="1572" y="390" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M1560 410h10" />
+<text x="1572" y="410" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M1700 410h-10" />
+<text x="1688" y="410" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M1700 430h-10" />
+<text x="1688" y="430" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<path d="M1560 430h10" />
+<text x="1572" y="430" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M1560 450h10" />
+<text x="1572" y="450" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M2760 90h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M2760 90h120v80h-120z" />
+<text x="2820" y="88" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">branch_taken_o0_inferred__3/i__carry__1</text>
+<text x="2820" y="172" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M2750 100h10" />
+<text x="2762" y="100" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M2750 120h10" />
+<text x="2762" y="120" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M2890 120h-10" />
+<text x="2878" y="120" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M2890 140h-10" />
+<text x="2878" y="140" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<text x="2882" y="139" fill="black" stroke-width="0" font-size="8" dy="-1.06667">n/c</text>
+<path d="M2750 140h10" />
+<text x="2762" y="140" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M2750 160h10" />
+<text x="2762" y="160" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M2460 70h120v80h-120z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M2460 70h120v80h-120z" />
+<text x="2520" y="68" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">branch_taken_o0_inferred__3/i__carry__0</text>
+<text x="2520" y="152" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">CARRY4</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M2450 80h10" />
+<text x="2462" y="80" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CI</text>
+<path d="M2450 100h10" />
+<text x="2462" y="100" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CYINIT</text>
+</g>
+<g stroke="#1c1f28" stroke-width="3">
+<path d="M2590 100h-10" />
+<text x="2578" y="100" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">CO[3:0]</text>
+<path d="M2590 120h-10" />
+<text x="2578" y="120" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">O[3:0]</text>
+<text x="2582" y="119" fill="black" stroke-width="0" font-size="8" dy="-1.06667">n/c</text>
+<path d="M2450 120h10" />
+<text x="2462" y="120" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">DI[3:0]</text>
+<path d="M2450 140h10" />
+<text x="2462" y="140" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">S[3:0]</text>
+<path d="M2400 390h60v100h-60z" stroke="none" fill="#e5c7ff" />
+</g>
+<g stroke="#575d6c">
+<path d="M2400 390h60v100h-60z" />
+<path d="M2400 413l7 -3l-7 -3" />
+<text x="2430" y="388" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="-1.6">pc_o_reg[30]</text>
+<text x="2430" y="492" fill="#1c1f28" stroke-width="0" text-anchor="middle" dy="9.6">FDRE</text>
+</g>
+<g stroke="#1c1f28">
+<path d="M2470 440h-10" />
+<text x="2458" y="440" fill="#1c1f28" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">Q</text>
+<path d="M2390 410h10" />
+<text x="2409" y="410" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">C</text>
+<path d="M2390 430h10" />
+<text x="2402" y="430" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">CE</text>
+<path d="M2390 450h10" />
+<text x="2402" y="450" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">D</text>
+<path d="M2390 470h10" />
+<text x="2402" y="470" fill="#1c1f28" stroke-width="0" font-size="10" dy="3.66667">R</text>
+</g>
+<g>
+<path d="M110 350h-100v-340h3390v130h-100" />
+<path d="M2590 100h160" />
+<path d="M2890 120h160" />
+<path d="M2360 140h90" />
+<path d="M3190 140h90" />
+<path d="M1940 140h400" />
+<path d="M1940 450h400" />
+</g>
+<g stroke-dasharray="7,3" stroke-dashoffset="3">
+<path d="M1460 220h100" />
+<path d="M1640 160h100" />
+<path d="M1280 240h100" />
+</g>
+<g>
+<path d="M1820 140h100" />
+<path d="M130 350h30" />
+<path d="M240 370h40" />
+<path d="M480 330h30" />
+<path d="M650 290h20" />
+<path d="M810 310h20" />
+<path d="M970 330h20" />
+<path d="M1130 350h70" />
+<path d="M1340 370h40" />
+<path d="M1520 390h40" />
+<path d="M1700 410h40" />
+<path d="M1880 450h40" />
+</g>
+<g stroke-dasharray="7,3" stroke-dashoffset="3">
+<path d="M360 350h40" />
+</g>
+<g>
+<path d="M2360 450h30" />
+</g>
+</g>
+</svg>
